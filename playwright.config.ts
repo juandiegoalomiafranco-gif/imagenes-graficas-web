@@ -1,11 +1,15 @@
 import { defineConfig } from "@playwright/test";
 
+// E2E_PORT permite correr varias copias en paralelo (una por worktree) sin
+// reutilizar por error el servidor de otra copia.
+const port = Number(process.env.E2E_PORT ?? 5173);
+
 export default defineConfig({
   testDir: "tests/e2e",
-  use: { baseURL: "http://localhost:5173", trace: "off" },
+  use: { baseURL: `http://localhost:${port}`, trace: "off" },
   webServer: {
-    command: "npm run dev",
-    url: "http://localhost:5173",
+    command: `npx react-router dev --port ${port} --strictPort`,
+    url: `http://localhost:${port}`,
     reuseExistingServer: true,
   },
   projects: [

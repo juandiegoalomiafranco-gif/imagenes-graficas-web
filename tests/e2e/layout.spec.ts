@@ -28,7 +28,7 @@ test.describe("primitivas de layout", () => {
 
   test("PillButton mide 42px de alto con radio 40", async ({ page }) => {
     await page.goto(RUTA);
-    const pills = page.locator("[data-pill]");
+    const pills = page.locator("main [data-pill]");
     await pills.first().waitFor();
     expect(await pills.count()).toBeGreaterThanOrEqual(4);
     for (const el of await pills.all()) {
@@ -41,7 +41,7 @@ test.describe("primitivas de layout", () => {
 
   test("hover del PillButton pasa a accent-hover", async ({ page }) => {
     await page.goto(RUTA);
-    const label = page.locator("[data-pill] .pill__label").first();
+    const label = page.locator("main [data-pill] .pill__label").first();
     const rest = await label.evaluate((n) => getComputedStyle(n).backgroundColor);
     await label.hover();
     await expect

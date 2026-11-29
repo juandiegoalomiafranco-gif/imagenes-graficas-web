@@ -1,6 +1,8 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import { JsonLd } from "./seo/JsonLd";
 import { organizationLd } from "./seo/jsonld";
+import { FooterReveal } from "./components/layout/FooterReveal";
+import { Navbar } from "./components/layout/Navbar";
 import { LenisProvider } from "./motion/LenisProvider";
 import "./styles/app.css";
 
@@ -37,7 +39,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <LenisProvider>
-      <Outlet />
+      <Navbar />
+      <main id="contenido" className="site-main" tabIndex={-1}>
+        <Outlet />
+      </main>
+      <FooterReveal />
     </LenisProvider>
   );
 }

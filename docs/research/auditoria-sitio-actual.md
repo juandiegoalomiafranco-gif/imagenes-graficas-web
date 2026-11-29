@@ -1450,11 +1450,11 @@ P: Para solicitar mayor información o cotizar algún producto, contactenos.
 FORM action=SITE/index.php/contacto/#wpcf7-f217-p214-o1: input[type=hidden,name=_wpcf7,placeholder=,required=false,aria=] ; input[type=hidden,name=_wpcf7_version,placeholder=,required=false,aria=] ; input[type=hidden,name=_wpcf7_locale,placeholder=,required=false,aria=] ; input[type=hidden,name=_wpcf7_unit_tag,placeholder=,required=false,aria=] ; input[type=hidden,name=_wpcf7_container_post,placeholder=,required=false,aria=] ; input[type=hidden,name=_wpcf7_posted_data_hash,placeholder=,required=false,aria=] ; input[type=text,name=your-name,placeholder=,required=false,aria=] ; input[type=email,name=your-email,placeholder=,required=false,aria=] ; input[type=text,name=email,placeholder=,required=false,aria=] ; input[type=tel,name=celular,placeholder=,required=false,aria=] ; textarea[type=textarea,name=your-message,placeholder=,required=false,aria=] ; input[type=submit,name=,placeholder=,required=false,aria=]
    FORMTEXT: Nombre* Correo* Teléfono* Mensaje
 BG(.fl-row-content-wrap): UP/2019/06/imagenes_graficas_gris.jpg
-IFRAME: https://www.google.com/maps/embed/v1/place?q=Calle+24+No.+4-31&key=AIzaSyD09zQ9PNDNNy9TadMuzRV_UsPUoWKntt8
+IFRAME: https://www.google.com/maps/embed/v1/place?q=Calle+24+No.+4-31&key=[CLAVE-REDACTADA]
 P: CALI (+57-2)441 6153 Calle 24 No. 4-31
-IFRAME: https://www.google.com/maps/embed/v1/place?q=Calle+127c+4-51&key=AIzaSyD09zQ9PNDNNy9TadMuzRV_UsPUoWKntt8
+IFRAME: https://www.google.com/maps/embed/v1/place?q=Calle+127c+4-51&key=[CLAVE-REDACTADA]
 P: BOGOTÁ (+57) 318 363 7106 Calle 127c 4-51
-IFRAME: https://www.google.com/maps/embed/v1/place?q=390+NW+86th+Ct+%238+33126&key=AIzaSyD09zQ9PNDNNy9TadMuzRV_UsPUoWKntt8
+IFRAME: https://www.google.com/maps/embed/v1/place?q=390+NW+86th+Ct+%238+33126&key=[CLAVE-REDACTADA]
 P: MIAMI (305) 264 3417 390 NW 86th Ct #8 33126
 ```
 

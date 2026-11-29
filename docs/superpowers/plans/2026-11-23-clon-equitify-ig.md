@@ -54,6 +54,23 @@
 
 Si se elige D2-B o D2-C, cambian las Tareas 1 y 3. El resto del plan sigue igual.
 
+**Resueltas el 2026-11-29.** El usuario delegó las decisiones y se aplicaron todas las recomendaciones:
+- D1 = B (`data-palette="b"` por defecto). D2 = A. D3 = Aspekta. D4 = foto ahora.
+- D5 = función de Vercel. Si faltan `MAIL_API_KEY` o `MAIL_TO`, `POST /api/contacto` responde 503 `{ok:false, reason:"not_configured"}` y la interfaz ofrece un enlace `mailto:` con los datos.
+- D6 = 1.500 / 6.500 m² / 460.000, sin año de fundación. D7 = nombres en texto.
+- D8 = clave tachada (el 2026-11-29). La rotación queda pendiente en manos de IG.
+- D9 = aprobado. D10 = mantener. D11 = solo vistas previas. D12 = sin analítica y sin `/politica-de-cookies` hasta tener el texto de IG.
+
+**Reglas del chequeo previo** (también en el registro de avance de la ejecución):
+- R1. Las Tareas 6 a 11 corren en paralelo, cada una en su propio worktree de git, y el coordinador las integra en orden.
+- R2. Cada tarea paralela escribe su propio `tests/e2e/motion-<seccion>.spec.ts`. Ninguna edita un spec compartido.
+- R3. La Tarea 4 crea la ruta de laboratorio `/_lab/:section`, que carga `app/sections/**/*.lab.tsx` con `import.meta.glob`. Esa ruta no se prerenderiza, no entra en el sitemap y responde 404 en producción. Las tareas paralelas montan sus secciones ahí y no tocan `routes.ts` ni las rutas reales (eso es de la Tarea 12).
+- R4. Todas las dependencias se instalan en la Tarea 1. Las tareas paralelas no tocan `package.json`.
+- R5. La superficie se declara con `data-surface="light|dark|media"`, como en `sistema-diseno.md` §1.1, en lugar de `data-nav-tone`.
+- R6. La regla de `initial={false}`/HTML visible de la Tarea 3 se decide en `app/motion/primitives.tsx`, que pertenece a la **Tarea 4**.
+- R7. `prerender-html.test` se ejecuta sobre las rutas que existan en cada momento y se vuelve a correr en las Tareas 12 y 13.
+- R8. Las imágenes usan `/heroes/img/*` hasta que la Tarea 12 genere `public/img/**`.
+
 ## Skills por fase
 
 | Fase | Skills |

@@ -12,3 +12,4 @@ coverage/
 .react-router/
 test-results/
 playwright-report/
+.claude/worktrees/

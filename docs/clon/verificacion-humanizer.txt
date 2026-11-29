@@ -1,0 +1,69 @@
+# Verificación del pase de humanizer (Task 2)
+# Fecha: 2026-11-29. Alcance: solo app/content/microcopy.ts (textos de interfaz y rótulos de sección).
+# Ningún Lit (texto literal de IG) pasó por humanizer. Intensidad: ligera (capas 1 y 2), perfil web/UI.
+# Antes/después: cada texto de microcopy en un párrafo; las funciones se evalúan con los marcadores {A} y {B}.
+
+## 1. Script de la skill: humanizer/scripts/metrics.py antes.txt despues.txt
+== original  [es]  514 words, 102 sentences, 52 paragraphs
+ok sentence-length variation (CV): 0.56   guide >= 0.40 (flat AI rhythm is often < 0.30)
+!! sentence length range: 2-15 words (mean 4.7)
+ok paragraph-length variation (CV): 0.46   guide >= 0.30
+ok paragraph openers: diversity 0.67, most common 'ver' in 5/52 paragraphs   repeats: 'ver' x5, 'no' x5, 'política' x3, 'The/El + noun' x4, 'revise' x5
+ok formal connectives at clause start: 0 (0.0/paragraph, diversity 1.00)
+ok AI-vocabulary hits: 0
+ok dashes: em 0, en (non-range) 0, spaced -- 0
+ok trailing participle/gerund tails (', highlighting' / ', destacando'): 0
+   lists of three ('X, Y and Z'): 2   questions: 2   first-person per sentence: 0.06   curly quotes: 0
+
+== rewrite  [es]  507 words, 101 sentences, 51 paragraphs
+ok sentence-length variation (CV): 0.56   guide >= 0.40 (flat AI rhythm is often < 0.30)
+!! sentence length range: 2-14 words (mean 4.7)
+ok paragraph-length variation (CV): 0.45   guide >= 0.30
+ok paragraph openers: diversity 0.67, most common 'ver' in 5/51 paragraphs   repeats: 'The/El + noun' x4, 'ver' x5, 'no' x5, 'política' x3, 'revise' x5
+ok formal connectives at clause start: 0 (0.0/paragraph, diversity 1.00)
+ok AI-vocabulary hits: 0
+ok dashes: em 0, en (non-range) 0, spaced -- 0
+ok trailing participle/gerund tails (', highlighting' / ', destacando'): 0
+   lists of three ('X, Y and Z'): 3   questions: 2   first-person per sentence: 0.06   curly quotes: 0
+
+== change summary
+   sentence CV 0.56 -> 0.56 | opener diversity 0.67 -> 0.67 | connectives/paragraph 0.00 -> 0.00
+   AI vocab 0 -> 0 | dashes 0 -> 0 | words 514 -> 507
+
+== integrity check (original -> rewrite)
+ok numbers, citations, quotes and URLs all match
+   (a missing item can be fine if the user asked for cuts or a number was respelled as a word; check each one)
+
+## 2. Chequeo complementario de nombres propios y cifras (metrics.py no compara nombres)
+nombres propios antes: BIC, Colombia, Google, Gráficas, Imágenes, Maps, PDF
+nombres propios después: BIC, Colombia, Google, Maps, PDF
+!! cambios en nombres: Gráficas: 2 -> 0; Imágenes: 1 -> 0
+ok cifras iguales (ninguna en microcopy)
+
+## 3. Cambios aplicados
+   5c5
+   < Imágenes Gráficas, ir al inicio
+   ---
+   > {A}, ir al inicio
+   113c113
+   < Mientras publicamos más, lea las demás noticias.
+   ---
+   > Lea las demás noticias del blog.
+   157c157
+   < {A} de Imágenes Gráficas
+   ---
+   > {A} de {B}
+   231c231
+   < Revise el teléfono: use números y, si quiere, espacios, guiones, paréntesis o el signo +.
+   ---
+   > Revise el teléfono: escriba solo números, espacios y el signo +.
+   257c257
+   < Envíenos su mensaje por correo. Ya dejamos listos el asunto y lo que escribió.
+   ---
+   > Envíenos su mensaje por correo: se abrirá con el asunto y lo que escribió.
+
+## 4. Lectura
+- 'Imágenes Gráficas' sale de microcopy a propósito: nav.logo y footer.redAria ahora reciben el nombre por parámetro (site.nombreCorto). El dato no se pierde; deja de estar duplicado en la interfaz.
+- El rango de frases 2-14 palabras es normal en microcopy (etiquetas y botones); no es un objetivo.
+- Las listas de tres que quedan son contenido concreto, no adorno: 'Ambiente, inclusión y comunidad' (los 3 grupos del acordeón), 'producto, cantidades y fecha de entrega' (lo que pide una cotización) y 'números, espacios y el signo +' (lo que acepta el campo).
+- Los arranques repetidos ('Ver', 'Revise') son consistencia de UI pedida por ux-copy (mismo verbo para la misma acción).

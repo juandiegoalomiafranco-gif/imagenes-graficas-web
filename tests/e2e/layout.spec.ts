@@ -91,9 +91,12 @@ test.describe("primitivas de layout", () => {
   });
 
   test("con reduced motion los Reveal están visibles sin esperar", async ({ browser }) => {
-    const ctx = await browser.newContext({ reducedMotion: "reduce" });
+    const ctx = await browser.newContext({
+      reducedMotion: "reduce",
+      baseURL: test.info().project.use.baseURL,
+    });
     const page = await ctx.newPage();
-    await page.goto("http://localhost:5173" + RUTA);
+    await page.goto(RUTA);
     await page.waitForFunction(() => document.documentElement.classList.contains("js"));
     await page.locator("[data-reveal]").first().waitFor({ state: "attached" });
     const ops = await page.locator("[data-reveal]").evaluateAll((els) =>

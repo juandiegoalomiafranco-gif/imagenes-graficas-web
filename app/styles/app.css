@@ -35,3 +35,57 @@
   .t-label { font-size: var(--text-label); line-height: var(--text-label--line-height); letter-spacing: var(--text-label--letter-spacing); text-transform: uppercase; }
   .t-stat { font-size: var(--text-stat); line-height: var(--text-stat--line-height); letter-spacing: var(--text-stat--letter-spacing); }
 }
+
+/* ---------- Reveals (app/motion/primitives.tsx) ----------
+   Estado inicial en CSS y solo con la clase `js` (script inline del <head>): el HTML prerenderizado
+   no lleva estilos en línea ocultos. Tras hidratar, motion anima y marca data-revealed. */
+html.js [data-reveal="fade"]:not([data-revealed]) { opacity: 0; }
+html.js [data-reveal="up"]:not([data-revealed]) { opacity: 0.001; transform: translateY(50px); }
+html.js [data-reveal="eyebrow"]:not([data-revealed]) { opacity: 0.2; transform: translateX(-155px) scale(0.8); }
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal]:not([data-revealed]) { opacity: 1; transform: none; }
+}
+
+/* ---------- Rieles y marcadores (sistema-diseno § 5.5) ---------- */
+.grid-rails { position: absolute; inset: 0; pointer-events: none; }
+.grid-rail { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--color-line); }
+.grid-rails[data-tone="dark"] .grid-rail { background: var(--color-line-ink); }
+.grid-rail[data-rail="left"] { left: var(--spacing-gutter); }
+.grid-rail[data-rail="right"] { right: var(--spacing-gutter); }
+
+.corner-markers { position: absolute; inset: 0; pointer-events: none; }
+.corner-markers > span {
+  position: absolute; width: var(--spacing-mark); height: var(--spacing-mark); background: var(--color-mark);
+}
+.corner-markers [data-marker^="top"] { top: var(--spacing-marker); }
+.corner-markers [data-marker^="bottom"] { bottom: var(--spacing-marker); }
+.corner-markers [data-marker$="left"] { left: calc(var(--spacing-gutter) - 5px); }
+.corner-markers [data-marker$="right"] { right: calc(var(--spacing-gutter) - 4px); }
+
+/* ---------- Eyebrow (A16) ---------- */
+.eyebrow { display: flex; align-items: center; gap: 14px; overflow: hidden; }
+.eyebrow__mark { width: 10px; height: 10px; flex: none; background: var(--color-mark); }
+.eyebrow__text { display: block; }
+
+/* ---------- PillButton (A04 / A09): spring 505/36 como linear() de 400 ms ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 4px; height: 42px; border: 0; padding: 0;
+  background: none; color: var(--color-on-accent); text-decoration: none; cursor: pointer;
+  border-radius: 40px;
+}
+.pill__label, .pill__circle {
+  display: inline-flex; align-items: center; justify-content: center; height: 42px;
+  background-color: var(--color-accent); border-radius: 40px;
+  transition: background-color var(--dur-button) var(--ease-spring-button);
+}
+.pill__label { padding: 12px 16px; white-space: nowrap; }
+.pill__circle { width: 42px; flex: none; }
+.pill__arrow { transition: rotate var(--dur-button) var(--ease-spring-button); }
+.pill:hover .pill__label, .pill:hover .pill__circle,
+.pill:focus-visible .pill__label, .pill:focus-visible .pill__circle { background-color: var(--color-accent-hover); }
+.pill:active .pill__label, .pill:active .pill__circle { background-color: var(--color-accent-press); }
+.pill:hover .pill__arrow, .pill:focus-visible .pill__arrow { rotate: -45deg; }
+@media (prefers-reduced-motion: reduce) {
+  .pill__arrow { transition: none; }
+  .pill:hover .pill__arrow, .pill:focus-visible .pill__arrow { rotate: none; }
+}

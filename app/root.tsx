@@ -1,13 +1,16 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import { JsonLd } from "./seo/JsonLd";
 import { organizationLd } from "./seo/jsonld";
+import { LenisProvider } from "./motion/LenisProvider";
 import "./styles/app.css";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CO" data-palette="b" data-surface="light">
+    <html lang="es-CO" data-palette="b" data-surface="light" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
+        {/* Antes del primer pintado: habilita el estado inicial de los reveals (app.css). Sin JS todo es visible. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link
           rel="preload"
@@ -32,5 +35,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <LenisProvider>
+      <Outlet />
+    </LenisProvider>
+  );
 }

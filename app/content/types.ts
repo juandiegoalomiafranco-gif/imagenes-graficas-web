@@ -48,6 +48,8 @@ export type Sede = {
   telefono: Lit;
   telHref: string;
   mapsQuery: string;
+  /** Observación para IG que no oculta la sede (igual que `Post.revision`). */
+  revision?: Pendiente;
   pending?: string;
 };
 export type Linea = {

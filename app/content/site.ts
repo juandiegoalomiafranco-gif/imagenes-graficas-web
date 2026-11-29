@@ -12,7 +12,8 @@ export const eslogan = lit("La Fábrica de las Grandes Ideas", "man:816");
 
 /**
  * Sedes con dirección y teléfono literales (aud:1454-1458, igual que el footer aud:117).
- * `telHref` en E.164 sale del literal; `mapsQuery` es la dirección literal más la ciudad.
+ * `telHref` en E.164 sale del literal; en Cali, el fijo "(+57-2)441 6153" se pasa al plan de
+ * 10 dígitos vigente desde 2021 (+57 602 441 6153). `mapsQuery` es la dirección literal más la ciudad.
  * Pendiente con IG (spec §9.4): email, horario y tipo de cada sede, y ciudad/estado en la
  * dirección de Miami.
  */
@@ -21,8 +22,12 @@ export const sedes: Sede[] = [
     ciudad: "Cali",
     direccion: lit("Calle 24 No. 4-31", "aud:1454"),
     telefono: lit("(+57-2)441 6153", "aud:1454"),
-    telHref: "+5724416153",
+    telHref: "+576024416153",
     mapsQuery: "Calle 24 No. 4-31, Cali",
+    revision: {
+      pending:
+        "IG debe confirmar el número vigente de Cali y cómo publicarlo: el sitio actual lo muestra como «(+57-2)441 6153» (formato anterior a 2021) y el enlace usa la conversión +57 602 441 6153.",
+    },
   },
   {
     ciudad: "Bogotá",
@@ -82,7 +87,8 @@ export const servicioAlCliente = {
     "aud:121",
   ),
   telefono: lit("(+57-2) 441 6153", "aud:121"),
-  telHref: "+5724416153",
+  /** Mismo número de la sede de Cali (ver su `revision`). */
+  telHref: "+576024416153",
 };
 
 export const aviso = lit(

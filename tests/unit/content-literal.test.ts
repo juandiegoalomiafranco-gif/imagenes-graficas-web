@@ -204,13 +204,21 @@ describe("estructura", () => {
 
   it("site.sedes son Cali, Bogotá y Miami con teléfono E.164 y consulta de mapa", () => {
     expect(site.sedes.map((s) => s.ciudad)).toEqual(["Cali", "Bogotá", "Miami"]);
+    // Fijo colombiano del literal "(+57-2)…" pasado al plan de 10 dígitos vigente desde 2021:
+    // +57 + 60 + indicativo de 1 dígito + número de 7.
+    const fijoColombia = (d: string) => (/^57\d{8}$/.test(d) ? `5760${d.slice(2)}` : d);
     for (const s of site.sedes) {
       expect(s.telHref).toMatch(/^\+\d{10,15}$/);
-      const digitos = s.telefono.text.replace(/\D/g, "");
+      const digitos = fijoColombia(s.telefono.text.replace(/\D/g, ""));
       expect(s.telHref.slice(1).endsWith(digitos), `${s.ciudad} ${s.telHref}`).toBe(true);
       expect(s.mapsQuery).toBe(`${s.direccion.text}, ${s.ciudad}`);
     }
-    expect(site.sedes.map((s) => s.telHref)).toEqual(["+5724416153", "+573183637106", "+13052643417"]);
+    expect(site.sedes.map((s) => s.telHref)).toEqual(["+576024416153", "+573183637106", "+13052643417"]);
+    // La sede de Cali sigue publicada (sin `pending`) pero lleva la revisión para IG.
+    const cali = site.sedes[0];
+    expect(cali.pending).toBeUndefined();
+    expect(cali.revision?.pending).toMatch(/IG/);
+    expect(site.servicioAlCliente.telHref).toBe(cali.telHref);
   });
 
   it("los contadores cuadran con su literal (D6)", () => {

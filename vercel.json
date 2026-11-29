@@ -4,82 +4,82 @@
   "framework": null,
   "redirects": [
     {
-      "source": "/index.php/nosotros/?",
+      "source": "/index.php/nosotros{/}?",
       "destination": "/nosotros",
       "permanent": true
     },
     {
-      "source": "/index.php/agencia-creativa/?",
+      "source": "/index.php/agencia-creativa{/}?",
       "destination": "/soluciones/agencia-creativa",
       "permanent": true
     },
     {
-      "source": "/index.php/soluciones-impresas/?",
+      "source": "/index.php/soluciones-impresas{/}?",
       "destination": "/soluciones/soluciones-impresas",
       "permanent": true
     },
     {
-      "source": "/index.php/visibilidad-de-marca/?",
+      "source": "/index.php/visibilidad-de-marca{/}?",
       "destination": "/soluciones/visibilidad-de-marca",
       "permanent": true
     },
     {
-      "source": "/index.php/agencia-btl/?",
+      "source": "/index.php/agencia-btl{/}?",
       "destination": "/soluciones/agencia-btl",
       "permanent": true
     },
     {
-      "source": "/index.php/promos-gifts-importados/?",
+      "source": "/index.php/promos-gifts-importados{/}?",
       "destination": "/soluciones/promos-gifts-importados",
       "permanent": true
     },
     {
-      "source": "/index.php/promos-gifts-en-stock/?",
+      "source": "/index.php/promos-gifts-en-stock{/}?",
       "destination": "/soluciones/promos-gifts-en-stock",
       "permanent": true
     },
     {
-      "source": "/index.php/promos-gifts-a-la-medida/?",
+      "source": "/index.php/promos-gifts-a-la-medida{/}?",
       "destination": "/soluciones/promos-gifts-a-la-medida",
       "permanent": true
     },
     {
-      "source": "/index.php/soluciones-sostenibles/?",
+      "source": "/index.php/soluciones-sostenibles{/}?",
       "destination": "/soluciones/soluciones-sostenibles",
       "permanent": true
     },
     {
-      "source": "/index.php/casos-de-exito/?",
+      "source": "/index.php/casos-de-exito{/}?",
       "destination": "/casos-de-exito",
       "permanent": true
     },
     {
-      "source": "/index.php/blog/?",
+      "source": "/index.php/blog{/}?",
       "destination": "/blog",
       "permanent": true
     },
     {
-      "source": "/index.php/contacto/?",
+      "source": "/index.php/contacto{/}?",
       "destination": "/contacto",
       "permanent": true
     },
     {
-      "source": "/index.php/texto-prueba-noticia/?",
+      "source": "/index.php/texto-prueba-noticia{/}?",
       "destination": "/blog/el-btl-en-los-mercados-publicitarios-actuales",
       "permanent": true
     },
     {
-      "source": "/index.php/stands-y-ferias-un-negocio-en-potencia/?",
+      "source": "/index.php/stands-y-ferias-un-negocio-en-potencia{/}?",
       "destination": "/blog/stands-y-ferias-un-negocio-en-potencia",
       "permanent": true
     },
     {
-      "source": "/index.php/el-lenguaje-del-marketing/?",
+      "source": "/index.php/el-lenguaje-del-marketing{/}?",
       "destination": "/blog/el-lenguaje-del-marketing",
       "permanent": true
     },
     {
-      "source": "/index.php/packaging-y-producto/?",
+      "source": "/index.php/packaging-y-producto{/}?",
       "destination": "/blog/packaging-la-cara-vendedora-del-producto",
       "permanent": true
     }

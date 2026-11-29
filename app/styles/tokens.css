@@ -1,0 +1,260 @@
+/* =============================================================================
+   Imágenes Gráficas: tokens (Tailwind CSS 4.1)
+   Fuentes: home-secciones.md § Tokens globales · animaciones.md § 2.0 ·
+            paginas-internas.md § 0 y § 4 · tokens-sitio-actual.md
+   ============================================================================= */
+@import "tailwindcss";
+
+/* ---------- 0. Variantes de contexto ---------- */
+@custom-variant pal-b (&:where([data-palette="b"], [data-palette="b"] *));
+@custom-variant on-dark (&:where([data-surface="dark"], [data-surface="dark"] *, [data-surface="media"], [data-surface="media"] *));
+
+/* ---------- 1. Escalas base (paleta A por defecto) ---------- */
+@theme static {
+  /* Breakpoints medidos: phone ≤719 · tablet 720–1199 · desktop ≥1200 */
+  --breakpoint-*: initial;
+  --breakpoint-tab: 45rem;   /* 720px  */
+  --breakpoint-desk: 75rem;  /* 1200px */
+
+  /* Tipografía: una familia, un peso */
+  --font-*: initial;
+  --font-sans: "Aspekta Variable", "Aspekta Fallback", Arial, Helvetica, sans-serif;
+  --font-weight-*: initial;
+  --font-weight-regular: 400;
+
+  /* Escala (valores phone; tablet y desktop en § 3 de este archivo) */
+  --text-*: initial;
+  --text-display: 47.04px;    --text-display--line-height: 1;    --text-display--letter-spacing: -0.03em;
+  --text-statement: 42px;     --text-statement--line-height: 1;  --text-statement--letter-spacing: -0.03em;
+  --text-h2: 42.08px;         --text-h2--line-height: 1.2;       --text-h2--letter-spacing: -0.04em;
+  --text-h3: 32px;            --text-h3--line-height: 1.2;       --text-h3--letter-spacing: -0.04em;
+  --text-h4: 24px;            --text-h4--line-height: 1.2;       --text-h4--letter-spacing: -0.03em;
+  --text-h5: 20px;            --text-h5--line-height: 1.2;       --text-h5--letter-spacing: -0.03em;
+  --text-stat: 96px;          --text-stat--line-height: 1;       --text-stat--letter-spacing: 0em;
+  --text-body: 18.08px;       --text-body--line-height: 1.3;     --text-body--letter-spacing: -0.02em;
+  --text-eyebrow: 16px;       --text-eyebrow--line-height: 1;    --text-eyebrow--letter-spacing: 0em;
+  --text-label: 15px;         --text-label--line-height: 1.1;    --text-label--letter-spacing: -0.02em;
+  --text-foot-label: 10px;    --text-foot-label--line-height: 1.1; --text-foot-label--letter-spacing: -0.02em;
+  --text-foot-link: 15px;     --text-foot-link--line-height: 1.23; --text-foot-link--letter-spacing: -0.02em;
+  --text-news: 18px;          --text-news--line-height: 1;       --text-news--letter-spacing: -0.03em;
+  --text-foot-title: 32px;    --text-foot-title--line-height: 1.2; --text-foot-title--letter-spacing: -0.04em;
+  --text-menu: 42.08px;       --text-menu--line-height: 1.2;     --text-menu--letter-spacing: -0.04em;
+  --text-small: 12px;         --text-small--line-height: 1.1;    --text-small--letter-spacing: -0.02em;
+  --text-field-label: 15px;   --text-field-label--line-height: 1.23; --text-field-label--letter-spacing: -0.02em;
+  --text-input: 16px;         --text-input--line-height: 1.2;    --text-input--letter-spacing: -0.01em;
+
+  /* Espaciado: 1 unidad = 1px, para escribir los valores medidos tal cual
+     (4 8 10 12 13 14 16 24 32 36 42 48 64 68 98 100 128) */
+  --spacing: 1px;
+  --spacing-gutter: 8px;        /* margen lateral = x de los rieles      8 / 16 / 16  */
+  --spacing-inset: 16px;        /* padding de nav, hero y texto          16 / 32 / 32 */
+  --spacing-section: 64px;      /* padding vertical de sección           64 / 98 / 98 */
+  --spacing-section-lg: 98px;   /* S08                                   98 / 128 / 128 */
+  --spacing-stack: 64px;        /* cabecera → contenido                  64 / 64 / 98 */
+  --spacing-stack-lg: 64px;     /* S07                                   64 / 64 / 128 */
+  --spacing-col: 36px;          /* padding-left de la columna derecha (x = 50% + 36) */
+  --spacing-marker: 64px;       /* marcadores de esquina al borde de sección */
+  --spacing-mark: 10px;         /* lado del cuadrado marcador */
+  --spacing-nav: 63px;          /* alto del navbar */
+  --spacing-hero: 100svh;       /* referencia 100vh; svh evita tapar el CTA bajo la barra de iOS */
+  --spacing-band: 80vh;         /* S02 y S10 */
+  --spacing-footer: 100vh;      /* footer fijo (tablet/desktop) */
+  --spacing-steps-phone: 320vh; /* S06 en phone (panel sticky de 100vh) */
+  --spacing-btn: 40px;          /* alto de botón tablet/phone (42 en desktop) */
+  --spacing-btn-circle: 41px;
+
+  /* Contenedor: no hay contenedor estrecho; llega a 1920 */
+  --container-*: initial;
+  --container-site: 1920px;
+
+  /* Radios: esquinas rectas salvo los controles */
+  --radius-*: initial;
+  --radius-pill: 40px;   /* botones y píldora del nav */
+  --radius-field: 99px;  /* campo de email */
+  --radius-round: 50px;  /* flechas del carrusel 40×40 */
+  --radius-dots: 20px;   /* contenedor de puntos */
+  --radius-clip: 10px;   /* recorte del marquee, popover */
+
+  /* Vidrio y sombra */
+  --blur-*: initial;
+  --blur-glass: 10px;
+  --shadow-*: initial;
+  --shadow-popover: 10px 10px 20px rgb(0 0 0 / 0.05);
+
+  /* Movimiento: curvas medidas (animaciones.md § 2.0) */
+  --ease-*: initial;
+  --ease-material: cubic-bezier(0.4, 0, 0.2, 1);   /* A02 A03 A35: color de enlaces */
+  --ease-letter: cubic-bezier(0.11, 0.72, 0, 1);   /* A06: palabra rotatoria */
+  --ease-fade: cubic-bezier(0.7, 0, 0.25, 0.8);    /* A07 A14 (estimación) */
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);      /* A28 A29: carrusel */
+  --ease-framer: cubic-bezier(0.44, 0, 0.56, 1);   /* A36: SUBMIT */
+  /* Springs como linear() (generadas con springlinear.py); mismas k/c que SPRING en tokens.ts */
+  --ease-spring-button: linear(0, 0.057, 0.187, 0.343, 0.497, 0.634, 0.747, 0.836, 0.902, 0.948, 0.979, 0.998, 1.009, 1.014, 1.015, 1.014, 1.012, 1.01, 1.008, 1.005, 1.004, 1.002, 1.001, 1.001, 1); /* k505 c36 → 400ms */
+  --ease-spring-card: linear(0, 0.057, 0.188, 0.344, 0.498, 0.635, 0.749, 0.837, 0.903, 0.949, 0.98, 0.999, 1.009, 1.014, 1.015, 1.014, 1.012, 1.01, 1.008, 1.005, 1.004, 1.002, 1.001, 1.001, 1); /* k100 c16 → 900ms */
+  --ease-spring-appear: linear(0, 0.064, 0.195, 0.34, 0.474, 0.589, 0.683, 0.757, 0.815, 0.86, 0.895, 0.921, 0.941, 0.955, 0.967, 0.975, 0.981, 0.986, 0.99, 0.992, 0.994, 0.996, 0.997, 0.998, 1); /* k200 c30 → 700ms */
+  --ease-spring-label: linear(0, 0.117, 0.298, 0.458, 0.585, 0.683, 0.758, 0.816, 0.859, 0.893, 0.918, 0.938, 0.952, 0.964, 0.972, 0.979, 0.984, 0.988, 0.991, 0.993, 0.995, 0.996, 0.997, 0.998, 1); /* k540 c64 → 650ms */
+
+  --animate-marquee: marquee var(--marquee-duration, 60s) linear infinite;
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* Colores: paleta A (valores medidos) */
+  --color-*: initial;
+  --color-accent: #c83e07;
+  --color-accent-hover: #bd3200;      /* A04 */
+  --color-accent-press: #b03605;      /* A36 / páginas internas; también :active */
+  --color-on-accent: #fbfbfb;
+  --color-accent-on-light: #c83e07;   /* iconos, punto activo, nº de paso sobre claro */
+  --color-accent-on-dark: #c83e07;
+  --color-mark: #c83e07;              /* cuadrados decorativos 10×10 */
+  --color-paper: #fbfbfb;
+  --color-ink: #000000;
+  --color-ink-bg: #000000;
+  --color-on-ink: #fbfbfb;
+  --color-white: #ffffff;
+  --color-muted: #534f4d;
+  --color-muted-on-ink: rgb(226 226 226 / 0.7);
+  --color-line: #e2e2e2;
+  --color-line-ink: rgb(226 226 226 / 0.2);
+  --color-surface-2: #f5f5f5;
+  --color-popover: #ededed;
+  --color-placeholder: #6e6e6e;       /* corrige #999 (2,75) */
+  --color-field-line: #8a8a8a;        /* corrige #e1e1e1 (1,26) */
+  --color-glass-nav: rgb(74 74 74 / 0.15);
+  --color-glass-field: rgb(249 249 249 / 0.3);
+  --color-glass-field-line: rgb(251 251 251 / 0.5); /* corrige rgba(136,136,136,.1) */
+  --color-ring-on-ink: #fbfbfb;
+  --color-danger: #b3261e;
+  --color-danger-on-ink: #ffb4ab;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+}
+
+/* Colores semánticos por superficie: se leen en el elemento (inline) */
+@theme inline {
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-rule: var(--rule);
+  --color-icon: var(--icon);
+  --color-ring: var(--ring);
+}
+
+/* ---------- 2. Paleta B (marca IG) · <html data-palette="b"> ---------- */
+[data-palette="b"] {
+  --color-accent: #ffd602;
+  --color-accent-hover: #ebc502;      /* misma caída de luminancia que A04 */
+  --color-accent-press: #e1bd02;      /* ídem A36 */
+  --color-on-accent: #0a1538;
+  --color-accent-on-light: #0a1538;   /* el amarillo no vale como gráfico o texto sobre claro */
+  --color-accent-on-dark: #ffd602;
+  --color-mark: #ffd602;              /* decorativo, también sobre claro */
+  --color-ink: #0a1538;
+  --color-ink-bg: #0a1538;
+  --color-muted: #4c4c4c;
+  --color-muted-on-ink: rgb(230 230 230 / 0.7);
+  --color-line: #e6e6e6;
+  --color-line-ink: rgb(230 230 230 / 0.2);
+  --color-popover: #eeeeee;
+  --color-field-line: rgb(10 21 56 / 0.5);
+  --color-ring-on-ink: #ffd602;
+}
+
+/* Superficies (en <html> y en cada sección) */
+:root, [data-surface="light"] {
+  --fg: var(--color-ink);       --fg-muted: var(--color-muted);
+  --rule: var(--color-line);    --icon: var(--color-accent-on-light);
+  --ring: var(--color-ink);
+}
+[data-surface="dark"], [data-surface="media"] {
+  --fg: var(--color-on-ink);    --fg-muted: var(--color-muted-on-ink);
+  --rule: var(--color-line-ink); --icon: var(--color-accent-on-dark);
+  --ring: var(--color-ring-on-ink);
+}
+/* Hero: sus rieles son #e2e2e2 opacos sobre el vídeo (HS-S01) */
+[data-section="hero"] { --rule: var(--color-line); }
+
+/* ---------- 3. Valores por breakpoint ---------- */
+@media (width >= 45rem) { /* tablet ≥720 */
+  :root {
+    --spacing-gutter: 16px; --spacing-inset: 32px;
+    --spacing-section: 98px; --spacing-section-lg: 128px;
+    --text-display: 59.04px; --text-statement: 56px;
+    --text-h2: 56px; --text-h2--line-height: 1.1;
+    --text-h3: 40px;
+    --text-h5: 21px;
+    --text-stat: 60px;
+    --text-body: 17.6px;
+    --text-eyebrow: 18px;
+    --text-foot-label: 14px; --text-foot-link: 16px;
+    --text-foot-title: 40px;
+    --text-menu: 56px; --text-menu--line-height: 1.1;
+    --text-field-label: 16px;
+  }
+}
+@media (width >= 75rem) { /* desktop ≥1200 */
+  :root {
+    --spacing-stack: 98px; --spacing-stack-lg: 128px;
+    --spacing-btn: 42px;
+    --text-display: 78.88px; --text-statement: 64px;
+    --text-h2: 64px;
+    --text-h3: 48px;
+    --text-h4: 32px;
+    --text-h5: 24px;
+    --text-stat: 96px;
+    --text-eyebrow: 18.08px;
+    --text-label: 16px;
+    --text-foot-label: 14.08px;
+    --text-news: 20px;
+    --text-foot-title: 64px; --text-foot-title--line-height: 1.1;
+  }
+}
+
+/* ---------- 4. Constantes que no son utilidades ---------- */
+:root {
+  --z-footer: 1; --z-main: 3; --z-nav: 10;
+  --dur-link: 400ms;        /* A02 A03 */
+  --dur-footer-link: 600ms; /* A35 */
+  --dur-submit: 200ms;      /* A36 */
+  --dur-button: 400ms;      /* A04 (con --ease-spring-button) */
+  --dur-card: 900ms;        /* A30 (con --ease-spring-card) */
+  --dur-flash-hold: 750ms;  /* A12 (estimación) */
+  --dur-flash-back: 300ms;  /* A12 linear */
+  --dur-letter: 1375ms;     /* A06 */
+  --interval-word: 2750ms;  /* A06 */
+  --dur-counter: 1500ms;    /* A24 linear */
+  --marquee-speed: 50;      /* px/s (A15) → --marquee-duration = ancho de la tira / 50 */
+  --lenis-lerp: 0.1;        /* A39 */
+  --nav-hide-y: -79px;      /* tablet/phone al bajar */
+  --overlay-hero: linear-gradient(rgb(84 84 84 / 0.17) 27%, rgb(0 0 0 / 0.3) 100%);
+  --scrim-rgb: 0 0 0;
+}
+[data-palette="b"] {
+  --overlay-hero: linear-gradient(rgb(10 21 56 / 0.17) 27%, rgb(10 21 56 / 0.3) 100%);
+  --scrim-rgb: 10 21 56;
+}
+
+/* ---------- 5. Base ---------- */
+@layer base {
+  html { scroll-padding-top: calc(var(--spacing-nav) + 8px); }   /* WCAG 2.4.11 */
+  body {
+    background: var(--color-paper); color: var(--fg);
+    font-family: var(--font-sans); font-weight: 400;
+    font-size: var(--text-body); line-height: var(--text-body--line-height);
+    letter-spacing: var(--text-body--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+  }
+  b, strong, h1, h2, h3, h4, h5, h6, th { font-weight: 400; }
+  ::placeholder { color: var(--color-placeholder); opacity: 1; }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring); outline-offset: 2px;
+  }
+  [data-surface="media"] :where(a, button, [tabindex]):focus-visible {
+    outline-color: #fbfbfb;
+    box-shadow: 0 0 0 6px rgb(var(--scrim-rgb) / 0.9);  /* doble anillo: oscuro + claro + oscuro */
+  }
+  /* Red de seguridad para animaciones CSS (marquee, etc.). Los hovers de color se mantienen;
+     motion/react se controla con useReducedMotion (AN-2.0, fichas A01–A39). */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important; }
+  }
+}

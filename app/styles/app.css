@@ -1,0 +1,37 @@
+@import "./tokens.css";
+
+/* Aspekta Variable (SIL OFL 1.1), alojada en el propio sitio y sin modificar. */
+@font-face {
+  font-family: "Aspekta Variable";
+  src: url("/fonts/aspekta/AspektaVF.woff2") format("woff2-variations"),
+       url("/fonts/aspekta/AspektaVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Fallback con las métricas de Aspekta: evita el salto de layout mientras carga. */
+@font-face {
+  font-family: "Aspekta Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 98.2%;
+  ascent-override: 112%;
+  descent-override: 33.6%;
+  line-gap-override: 0%;
+}
+
+/* Clases tipográficas. Los valores por breakpoint (≥720 y ≥1200) viven en las
+   variables --text-* de tokens.css, que se sobrescriben con @media. */
+@layer components {
+  .t-h1, .t-h2, .t-h3, .t-h4, .t-body, .t-eyebrow, .t-label, .t-stat {
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+  .t-h1 { font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: var(--text-display--letter-spacing); }
+  .t-h2 { font-size: var(--text-h2); line-height: var(--text-h2--line-height); letter-spacing: var(--text-h2--letter-spacing); }
+  .t-h3 { font-size: var(--text-h3); line-height: var(--text-h3--line-height); letter-spacing: var(--text-h3--letter-spacing); }
+  .t-h4 { font-size: var(--text-h4); line-height: var(--text-h4--line-height); letter-spacing: var(--text-h4--letter-spacing); }
+  .t-body { font-size: var(--text-body); line-height: var(--text-body--line-height); letter-spacing: var(--text-body--letter-spacing); }
+  .t-eyebrow { font-size: var(--text-eyebrow); line-height: var(--text-eyebrow--line-height); letter-spacing: var(--text-eyebrow--letter-spacing); text-transform: uppercase; }
+  .t-label { font-size: var(--text-label); line-height: var(--text-label--line-height); letter-spacing: var(--text-label--letter-spacing); text-transform: uppercase; }
+  .t-stat { font-size: var(--text-stat); line-height: var(--text-stat--line-height); letter-spacing: var(--text-stat--letter-spacing); }
+}

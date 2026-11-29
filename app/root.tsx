@@ -1,4 +1,6 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { JsonLd } from "./seo/JsonLd";
+import { organizationLd } from "./seo/jsonld";
 import "./styles/app.css";
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -18,6 +20,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
         <Meta />
         <Links />
+        <JsonLd data={organizationLd()} />
       </head>
       <body>
         {children}

@@ -119,7 +119,7 @@ tests/compare/                    compare-reference.mjs (craft-anything) y refer
 
 ## Fase 3: Contenido, copy y SEO
 
-### Tarea 1: Base del proyecto (prerequisito de todo)
+### Task 1: Base del proyecto (prerequisito de todo)
 
 **Files:**
 - Modify: `package.json`, `vite.config.ts`, `index.html` (se elimina; la shell pasa a `app/root.tsx`), `tsconfig.json`
@@ -137,7 +137,7 @@ tests/compare/                    compare-reference.mjs (craft-anything) y refer
 - [ ] Verificar: `npm run build && ls build/client/index.html` existe. `npx react-router typegen` sin errores.
 - [ ] Commit `chore: base React Router 7 con prerender, tokens y Aspekta`.
 
-### Tarea 2: Contenido literal con citas (skills: ux-copy y humanizer)
+### Task 2: Contenido literal con citas (skills: ux-copy y humanizer)
 
 **Files:**
 - Create: `app/content/types.ts`, `site.ts`, `home.ts`, `lineas.ts`, `casos.ts`, `testimonios.ts`, `nosotros.ts`, `blog.ts`, `legales.ts`, `microcopy.ts`, `correcciones.ts`
@@ -153,7 +153,7 @@ tests/compare/                    compare-reference.mjs (craft-anything) y refer
 - [ ] Ejecutar la prueba. Debe pasar.
 - [ ] Commit `feat(content): contenido literal de IG con citas y microcopy`.
 
-### Tarea 3: SEO (skills: seo, seo-audit y seo-ai-visibility)
+### Task 3: SEO (skills: seo, seo-audit y seo-ai-visibility)
 
 **Files:**
 - Create: `app/seo/meta.ts`, `app/seo/jsonld.ts`, `public/robots.txt`, `scripts/sitemap.mjs` (genera `build/client/sitemap.xml` en el postbuild)
@@ -175,7 +175,7 @@ tests/compare/                    compare-reference.mjs (craft-anything) y refer
 
 Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (subagentes con dispatching-parallel-agents, cada uno en su propia carpeta). Por último la Tarea 12.
 
-### Tarea 4: Primitivas de movimiento y UI
+### Task 4: Primitivas de movimiento y UI
 
 **Files:** `app/motion/tokens.ts`, `LenisProvider.tsx`, `primitives.tsx`, `app/components/ui/*`, `app/components/layout/GridRails.tsx`. Test: `tests/e2e/layout.spec.ts` (parcial).
 
@@ -194,7 +194,7 @@ Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (su
 - [ ] Implementar y ejecutar `npx playwright test tests/e2e/layout.spec.ts --trace off`. Debe pasar.
 - [ ] Commit.
 
-### Tarea 5: Navbar, menú móvil y footer revelado
+### Task 5: Navbar, menú móvil y footer revelado
 
 **Files:** `app/components/layout/Navbar.tsx`, `MobileMenu.tsx`, `FooterReveal.tsx`. Test: `tests/e2e/motion.spec.ts` (bloques `nav` y `footer`).
 
@@ -211,7 +211,7 @@ Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (su
   - a 390 es `static`.
 - [ ] Implementar, ejecutar y commit.
 
-### Tarea 6 (paralela): Home S01 Hero y S02 Declaración
+### Task 6 (paralela): Home S01 Hero y S02 Declaración
 
 **Files:** `app/sections/home/Hero.tsx`, `Statement.tsx`. Test: `motion.spec.ts › hero, statement`.
 
@@ -225,7 +225,7 @@ Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (su
   - con S02 a mitad de su rango, la letra en la posición N/2 tiene una opacidad entre 0.4 y 0.8.
 - [ ] Implementar, ejecutar y commit.
 
-### Tarea 7 (paralela): S03 Tarjetas de valor (variante N), S04 Marquee y Testimonios
+### Task 7 (paralela): S03 Tarjetas de valor (variante N), S04 Marquee y Testimonios
 
 **Files:** `ValueCards.tsx`, `LogoMarquee.tsx`. Test: `motion.spec.ts › s03`, `marquee-loop.spec.ts`.
 
@@ -236,7 +236,7 @@ Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (su
 - [ ] `marquee-loop.spec.ts`: a 1920 y a 390, en 4 muestreos a lo largo de 10 s, el ancho visible de la pista siempre cubre el viewport (sin hueco) y la velocidad medida es de 50±3 px/s.
 - [ ] Implementar, ejecutar y commit.
 
-### Tarea 8 (paralela): S05 y S06 Nosotros + Proceso
+### Task 8 (paralela): S05 y S06 Nosotros + Proceso
 
 **Files:** `AboutProcess.tsx`. Test: `motion.spec.ts › s06`.
 
@@ -250,7 +250,7 @@ Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (su
   - a 390, la pestaña activa pasa de 01 a 04 al recorrer el bloque.
 - [ ] Implementar, ejecutar y commit.
 
-### Tarea 9 (paralela): S07 Cifras, P04 Banda degradada y S10 Banda CTA
+### Task 9 (paralela): S07 Cifras, P04 Banda degradada y S10 Banda CTA
 
 **Files:** `Stats.tsx`, `GradientBand.tsx`, `CtaBand.tsx`. Test: `motion.spec.ts › s07, p04, s10`.
 
@@ -264,7 +264,7 @@ Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (su
   - con la banda P04 centrada, el fondo computado es intermedio entre los dos extremos.
 - [ ] Implementar, ejecutar y commit.
 
-### Tarea 10 (paralela): S08 Servicios (8 líneas) y S09 Carrusel
+### Task 10 (paralela): S08 Servicios (8 líneas) y S09 Carrusel
 
 **Files:** `Services.tsx`, `CaseCarousel.tsx`. Test: `motion.spec.ts › s09`.
 
@@ -282,7 +282,7 @@ Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (su
   - con hover, el `filter` de la imagen termina en `saturate(0.9)`.
 - [ ] Implementar, ejecutar y commit.
 
-### Tarea 11 (paralela, TDD): Formulario de contacto, newsletter y P10/P11
+### Task 11 (paralela, TDD): Formulario de contacto, newsletter y P10/P11
 
 **Files:** `app/lib/contact-schema.ts`, `app/lib/mailer.ts`, `api/contacto.ts`, `api/newsletter.ts`, `app/sections/pages/ContactForm.tsx`, `ContactCards.tsx`. Tests: `tests/unit/contact-schema.test.ts`, `api-contacto.test.ts`, `api-newsletter.test.ts`, `tests/e2e/form.spec.ts`.
 
@@ -312,7 +312,7 @@ Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (su
 - [ ] `ContactCards` (P11): 4 tarjetas: Cali, Bogotá, Miami (dirección, `tel:` y "Cómo llegar" a Google Maps sin API key) y "Escríbanos" (mercadeo@, WhatsApp, PQRS).
 - [ ] Ejecutar todo y commit.
 
-### Tarea 12: Patrones internos y ensamblado de páginas
+### Task 12: Patrones internos y ensamblado de páginas
 
 **Files:** `app/sections/pages/InnerHero.tsx`, `SplitHeader.tsx`, `StepAccordion.tsx`, `PhotoBand.tsx`, `FaqAccordion.tsx`, `FilterGrid.tsx`, `SideDrawer.tsx`, `LegalLayout.tsx`; todas las `app/routes/*.tsx`; `scripts/optimize-images.mjs`, `public/img/**`.
 
@@ -335,7 +335,7 @@ Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (su
 
 ## Fase 5: Revisión
 
-### Tarea 13: Paridad visual y de movimiento contra la referencia
+### Task 13: Paridad visual y de movimiento contra la referencia
 
 **Files:** `tests/compare/compare-reference.mjs`, `tests/compare/reference-values.json`, `tests/e2e/reduced-motion.spec.ts`, `tests/e2e/a11y.spec.ts`; resultados en `docs/clon/verificacion/`.
 
@@ -349,7 +349,7 @@ Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (su
 - [ ] `a11y.spec.ts`: axe sin violaciones serias ni críticas en cada ruta y ancho. Con Tab, el foco es visible (contorno de al menos 2 px con contraste de 3:1). Tabular hasta un enlace del footer lo deja dentro del viewport, y el nav oculto reaparece al recibir el foco.
 - [ ] Ciclo con **design:design-critique** (capturas lado a lado por sección) y **design:accessibility-review**. Se corrige y se vuelve a medir hasta que no quede ninguna sección por debajo del umbral acordado en la revisión.
 
-### Tarea 14: Revisión de código y seguridad
+### Task 14: Revisión de código y seguridad
 
 - [ ] **code-review** y **superpowers:requesting-code-review** sobre el diff completo contra `main`.
 - [ ] **security-review**:
@@ -362,7 +362,7 @@ Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (su
 
 ## Fase 6: Entrega
 
-### Tarea 15: Vista previa, PR y cierre de rama
+### Task 15: Vista previa, PR y cierre de rama
 
 - [ ] **run**: levantar `npm run preview` y tomar las capturas finales a 390, 768 y 1440 de cada página.
 - [ ] MCP de Vercel: el despliegue de la rama `claude/exciting-allen-3jyvqo` en estado **Ready** y la URL de vista previa.

@@ -4,11 +4,14 @@ import { microcopy } from "../content/microcopy";
 import { sedes } from "../content/site";
 import { testimonios, titulo as tituloTestimonios } from "../content/testimonios";
 import type { Lit } from "../content/types";
+import { lineas } from "../content/lineas";
 import { AboutProcess, type ProcessStep } from "../sections/home/AboutProcess";
+import { CaseCarousel, casosToCards } from "../sections/home/CaseCarousel";
 import { CtaBand } from "../sections/home/CtaBand";
 import { GradientBand } from "../sections/home/GradientBand";
 import { Hero } from "../sections/home/Hero";
 import { LogoMarquee } from "../sections/home/LogoMarquee";
+import { Services } from "../sections/home/Services";
 import { Statement } from "../sections/home/Statement";
 import { Stats } from "../sections/home/Stats";
 import { ValueCards, type ValueCardItem } from "../sections/home/ValueCards";
@@ -70,7 +73,8 @@ export default function Home() {
         body={sostenibilidad.texto}
         cta={{ label: microcopy.cta.verCompromiso, href: sostenibilidad.href }}
       />
-      {/* S08 Servicios y S09 Casos: se insertan al integrar la Tarea 10. */}
+      <Services items={lineas} />
+      <CaseCarousel cards={casosToCards()} />
       <section data-surface="light" aria-labelledby="testimonios-titulo" className="home-testimonios">
         <h2 id="testimonios-titulo" className="t-h2">{tituloTestimonios.text}</h2>
         <ValueCards items={testimoniosItems} variant="quote" label={tituloTestimonios.text} />

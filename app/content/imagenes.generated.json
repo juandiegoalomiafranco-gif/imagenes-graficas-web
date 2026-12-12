@@ -1,0 +1,1216 @@
+{
+  "/heroes/img/activacion-btl.jpg": {
+    "base": "/img/heroes-activacion-btl",
+    "w": 1300,
+    "h": 1300,
+    "widths": [
+      640,
+      1300
+    ]
+  },
+  "/heroes/img/arco-punto-de-venta.jpg": {
+    "base": "/img/heroes-arco-punto-de-venta",
+    "w": 1300,
+    "h": 1804,
+    "widths": [
+      640,
+      1300
+    ]
+  },
+  "/heroes/img/exhibicion-supermercado-duo.jpg": {
+    "base": "/img/heroes-exhibicion-supermercado-duo",
+    "w": 1792,
+    "h": 1344,
+    "widths": [
+      640,
+      1280,
+      1792
+    ]
+  },
+  "/heroes/img/exhibicion-supermercado.jpg": {
+    "base": "/img/heroes-exhibicion-supermercado",
+    "w": 1792,
+    "h": 1344,
+    "widths": [
+      640,
+      1280,
+      1792
+    ]
+  },
+  "/heroes/img/exhibidor-carton-supermercado.jpg": {
+    "base": "/img/heroes-exhibidor-carton-supermercado",
+    "w": 1300,
+    "h": 1804,
+    "widths": [
+      640,
+      1300
+    ]
+  },
+  "/heroes/img/logo-imagraphic-blanco.png": {
+    "base": "/img/heroes-logo-imagraphic-blanco",
+    "w": 493,
+    "h": 167,
+    "widths": [
+      493
+    ]
+  },
+  "/heroes/img/mobiliario-tienda.jpg": {
+    "base": "/img/heroes-mobiliario-tienda",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "/heroes/img/planta.jpg": {
+    "base": "/img/heroes-planta",
+    "w": 2000,
+    "h": 431,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/heroes/img/producto-exhibidores-piso-trio.jpg": {
+    "base": "/img/heroes-producto-exhibidores-piso-trio",
+    "w": 1400,
+    "h": 1082,
+    "widths": [
+      640,
+      1280,
+      1400
+    ]
+  },
+  "/heroes/img/stand-arco-carton.jpg": {
+    "base": "/img/heroes-stand-arco-carton",
+    "w": 2000,
+    "h": 1500,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/heroes/img/stand-torre.jpg": {
+    "base": "/img/heroes-stand-torre",
+    "w": 2000,
+    "h": 1500,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2019/08/entrada-2.jpg": {
+    "base": "/img/2019-08-entrada-2",
+    "w": 564,
+    "h": 366,
+    "widths": [
+      564
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2019/08/entrada2.jpg": {
+    "base": "/img/2019-08-entrada2",
+    "w": 564,
+    "h": 366,
+    "widths": [
+      564
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2019/08/entrada3.jpg": {
+    "base": "/img/2019-08-entrada3",
+    "w": 564,
+    "h": 366,
+    "widths": [
+      564
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/06/7bureau.png": {
+    "base": "/img/2020-06-7bureau",
+    "w": 209,
+    "h": 100,
+    "widths": [
+      209
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/06/Sedex-member.png": {
+    "base": "/img/2020-06-sedex-member",
+    "w": 200,
+    "h": 64,
+    "widths": [
+      200
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/06/fabrica.jpg": {
+    "base": "/img/2020-06-fabrica",
+    "w": 722,
+    "h": 349,
+    "widths": [
+      640,
+      722
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/06/ink.jpg": {
+    "base": "/img/2020-06-ink",
+    "w": 353,
+    "h": 216,
+    "widths": [
+      353
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/1-3.jpg": {
+    "base": "/img/2020-07-1-3",
+    "w": 464,
+    "h": 464,
+    "widths": [
+      464
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/1-4.jpg": {
+    "base": "/img/2020-07-1-4",
+    "w": 600,
+    "h": 600,
+    "widths": [
+      600
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/1-6.jpg": {
+    "base": "/img/2020-07-1-6",
+    "w": 500,
+    "h": 500,
+    "widths": [
+      500
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/1.jpg": {
+    "base": "/img/2020-07-1",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/10-1.jpg": {
+    "base": "/img/2020-07-10-1",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/10-3.jpg": {
+    "base": "/img/2020-07-10-3",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/10-4.jpg": {
+    "base": "/img/2020-07-10-4",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/10A-2.jpg": {
+    "base": "/img/2020-07-10a-2",
+    "w": 800,
+    "h": 800,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/10C-1.jpg": {
+    "base": "/img/2020-07-10c-1",
+    "w": 800,
+    "h": 800,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/11-2.jpg": {
+    "base": "/img/2020-07-11-2",
+    "w": 956,
+    "h": 956,
+    "widths": [
+      640,
+      956
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/11-4.jpg": {
+    "base": "/img/2020-07-11-4",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/11.jpg": {
+    "base": "/img/2020-07-11",
+    "w": 600,
+    "h": 833,
+    "widths": [
+      600
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/11b-1.jpg": {
+    "base": "/img/2020-07-11b-1",
+    "w": 800,
+    "h": 800,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/12-3.jpg": {
+    "base": "/img/2020-07-12-3",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/12B-1.jpg": {
+    "base": "/img/2020-07-12b-1",
+    "w": 800,
+    "h": 800,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/12c.jpg": {
+    "base": "/img/2020-07-12c",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/13-3.jpg": {
+    "base": "/img/2020-07-13-3",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/13-4.jpg": {
+    "base": "/img/2020-07-13-4",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/13.jpg": {
+    "base": "/img/2020-07-13",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/14-2.jpg": {
+    "base": "/img/2020-07-14-2",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/14D.jpg": {
+    "base": "/img/2020-07-14d",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/15-1.jpg": {
+    "base": "/img/2020-07-15-1",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/15-2.jpg": {
+    "base": "/img/2020-07-15-2",
+    "w": 500,
+    "h": 694,
+    "widths": [
+      500
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/17B-1.jpg": {
+    "base": "/img/2020-07-17b-1",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/19.jpg": {
+    "base": "/img/2020-07-19",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/1B-1.jpg": {
+    "base": "/img/2020-07-1b-1",
+    "w": 540,
+    "h": 540,
+    "widths": [
+      540
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/2-2.jpg": {
+    "base": "/img/2020-07-2-2",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/2-3.jpg": {
+    "base": "/img/2020-07-2-3",
+    "w": 552,
+    "h": 552,
+    "widths": [
+      552
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/2-5.jpg": {
+    "base": "/img/2020-07-2-5",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/21C.jpg": {
+    "base": "/img/2020-07-21c",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/22.jpg": {
+    "base": "/img/2020-07-22",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/23B.jpg": {
+    "base": "/img/2020-07-23b",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/29B-1.jpg": {
+    "base": "/img/2020-07-29b-1",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/2A-2.jpg": {
+    "base": "/img/2020-07-2a-2",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/2A-3.jpg": {
+    "base": "/img/2020-07-2a-3",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/2A.jpg": {
+    "base": "/img/2020-07-2a",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/3-1.jpg": {
+    "base": "/img/2020-07-3-1",
+    "w": 370,
+    "h": 370,
+    "widths": [
+      370
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/3-4.jpg": {
+    "base": "/img/2020-07-3-4",
+    "w": 534,
+    "h": 534,
+    "widths": [
+      534
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/3-7.jpg": {
+    "base": "/img/2020-07-3-7",
+    "w": 800,
+    "h": 800,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/30C.jpg": {
+    "base": "/img/2020-07-30c",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/31B.jpg": {
+    "base": "/img/2020-07-31b",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/3B-1.jpg": {
+    "base": "/img/2020-07-3b-1",
+    "w": 800,
+    "h": 800,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/3a-1.jpg": {
+    "base": "/img/2020-07-3a-1",
+    "w": 506,
+    "h": 506,
+    "widths": [
+      506
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/4-2.jpg": {
+    "base": "/img/2020-07-4-2",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/4-3.jpg": {
+    "base": "/img/2020-07-4-3",
+    "w": 780,
+    "h": 780,
+    "widths": [
+      640,
+      780
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/4-5.jpg": {
+    "base": "/img/2020-07-4-5",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/4-6.jpg": {
+    "base": "/img/2020-07-4-6",
+    "w": 481,
+    "h": 481,
+    "widths": [
+      481
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/4B-1.jpg": {
+    "base": "/img/2020-07-4b-1",
+    "w": 800,
+    "h": 800,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/5-2.jpg": {
+    "base": "/img/2020-07-5-2",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/5-3.jpg": {
+    "base": "/img/2020-07-5-3",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/5-4.jpg": {
+    "base": "/img/2020-07-5-4",
+    "w": 840,
+    "h": 840,
+    "widths": [
+      640,
+      840
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/5-6.jpg": {
+    "base": "/img/2020-07-5-6",
+    "w": 600,
+    "h": 600,
+    "widths": [
+      600
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/5.jpg": {
+    "base": "/img/2020-07-5",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/6-1.jpg": {
+    "base": "/img/2020-07-6-1",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/6-4.jpg": {
+    "base": "/img/2020-07-6-4",
+    "w": 1069,
+    "h": 1069,
+    "widths": [
+      640,
+      1069
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/6-5.jpg": {
+    "base": "/img/2020-07-6-5",
+    "w": 700,
+    "h": 700,
+    "widths": [
+      700
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/6-6.jpg": {
+    "base": "/img/2020-07-6-6",
+    "w": 640,
+    "h": 640,
+    "widths": [
+      640
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/6A-2.jpg": {
+    "base": "/img/2020-07-6a-2",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/7-1.jpg": {
+    "base": "/img/2020-07-7-1",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/7-2.png": {
+    "base": "/img/2020-07-7-2",
+    "w": 556,
+    "h": 590,
+    "widths": [
+      556
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/7-3.jpg": {
+    "base": "/img/2020-07-7-3",
+    "w": 462,
+    "h": 462,
+    "widths": [
+      462
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/7A-3.jpg": {
+    "base": "/img/2020-07-7a-3",
+    "w": 591,
+    "h": 591,
+    "widths": [
+      591
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/7B-2.jpg": {
+    "base": "/img/2020-07-7b-2",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/8-2.jpg": {
+    "base": "/img/2020-07-8-2",
+    "w": 667,
+    "h": 668,
+    "widths": [
+      667
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/8A-2.jpg": {
+    "base": "/img/2020-07-8a-2",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/8A-4.jpg": {
+    "base": "/img/2020-07-8a-4",
+    "w": 500,
+    "h": 500,
+    "widths": [
+      500
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/8B.jpg": {
+    "base": "/img/2020-07-8b",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/9-3.jpg": {
+    "base": "/img/2020-07-9-3",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/9-5.jpg": {
+    "base": "/img/2020-07-9-5",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/9-6.jpg": {
+    "base": "/img/2020-07-9-6",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/9.jpg": {
+    "base": "/img/2020-07-9",
+    "w": 800,
+    "h": 800,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/9B-1.jpg": {
+    "base": "/img/2020-07-9b-1",
+    "w": 828,
+    "h": 833,
+    "widths": [
+      640,
+      828
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/ACTIVACION-DE-MARCA-Toma-de-puntos-de-venta-con-actividades-interactivas-min-2.jpg": {
+    "base": "/img/2020-07-activacion-de-marca-toma-de-puntos-de-venta-con-actividades-interactivas-min-2",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/Bolsa-de-mercado-bolsas-en-cambre-laminado-impresa-a-full-color-min.jpg": {
+    "base": "/img/2020-07-bolsa-de-mercado-bolsas-en-cambre-laminado-impresa-a-full-color-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/CARTUCHERAS-Elaborada-en-Clear-para-set-de-viaje-min.jpg": {
+    "base": "/img/2020-07-cartucheras-elaborada-en-clear-para-set-de-viaje-min",
+    "w": 800,
+    "h": 800,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/CATERING-Selecci%C3%B3n-de-los-mejores-platos-y-apoyo-de-Chef-reconocidos-min.jpg": {
+    "base": "/img/2020-07-catering-selecci-c3-b3n-de-los-mejores-platos-y-apoyo-de-chef-reconocidos-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/COJINES-Coj%C3%ADn-viajero-relleno-de-microperlas-min.jpg": {
+    "base": "/img/2020-07-cojines-coj-c3-adn-viajero-relleno-de-microperlas-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/Cuadros-decorativos-cuadro-madera-con-mensajes-min.jpg": {
+    "base": "/img/2020-07-cuadros-decorativos-cuadro-madera-con-mensajes-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/DECORACION-ILUMINACION-Y-SONIDO-Decoracion-salones-lanzamientos-min.jpg": {
+    "base": "/img/2020-07-decoracion-iluminacion-y-sonido-decoracion-salones-lanzamientos-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/ENDOMARKETING-Actividades-outdoor-min.jpg": {
+    "base": "/img/2020-07-endomarketing-actividades-outdoor-min",
+    "w": 500,
+    "h": 500,
+    "widths": [
+      500
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/EVENTOS-ACADEMICOS-Presentaci%C3%B3n-de-eventos-en-Bogota-con-iluminaci%C3%B3n-y-multimedia-min.jpg": {
+    "base": "/img/2020-07-eventos-academicos-presentaci-c3-b3n-de-eventos-en-bogota-con-iluminaci-c3-b3n-y-multimedia-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/EXPERIENCIAS-INTERACTIVAS-Actividad-experiencial-con-m%C3%BAsica-teatro-y-personajes-especiales-min.jpg": {
+    "base": "/img/2020-07-experiencias-interactivas-actividad-experiencial-con-m-c3-basica-teatro-y-personajes-especiales-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/EXPERIENCIAS-SENSORIALES-Aplicacion-mapping-sobre-cuerpo-para-visualizar-el-efecto-del-medicamento.jpg": {
+    "base": "/img/2020-07-experiencias-sensoriales-aplicacion-mapping-sobre-cuerpo-para-visualizar-el-efecto-del-medicamento",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/FERIAS-Y-EXPOSICIONES-Adecuaci%C3%B3n-de-espacios-en-centros-de-convenciones-min-2.jpg": {
+    "base": "/img/2020-07-ferias-y-exposiciones-adecuaci-c3-b3n-de-espacios-en-centros-de-convenciones-min-2",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/FIESTAS-CORPORATIVAS-Fiestas-tematicas-innolvidables-min.jpg": {
+    "base": "/img/2020-07-fiestas-corporativas-fiestas-tematicas-innolvidables-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/Individuales-de-mesa-set-individuales-plasticos-x2-o-x4-min.jpg": {
+    "base": "/img/2020-07-individuales-de-mesa-set-individuales-plasticos-x2-o-x4-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/JUEGOS-EN-PAPEL-ECO-set-barajas-Poker-min.jpg": {
+    "base": "/img/2020-07-juegos-en-papel-eco-set-barajas-poker-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/LANZAMIENTO-DE-NUEVOS-PRODUCTOS-Decoracion-lanzamiento-vehiculos-min.jpg": {
+    "base": "/img/2020-07-lanzamiento-de-nuevos-productos-decoracion-lanzamiento-vehiculos-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/MATERIAL-IMPRESO-EVENTOS-Porta-tarjeta-hotel-min-1.jpg": {
+    "base": "/img/2020-07-material-impreso-eventos-porta-tarjeta-hotel-min-1",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/PORTARETRATOS-Elaborado-en-acrilico.jpg": {
+    "base": "/img/2020-07-portaretratos-elaborado-en-acrilico",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/TULAS-Elaborada-en-lona-con-impresion-a-full-color-min.jpg": {
+    "base": "/img/2020-07-tulas-elaborada-en-lona-con-impresion-a-full-color-min",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/alcancias-eco-alcancia-madera.jpg": {
+    "base": "/img/2020-07-alcancias-eco-alcancia-madera",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/billeteras-Elaborada-en-cuero-ecologico-min.jpg": {
+    "base": "/img/2020-07-billeteras-elaborada-en-cuero-ecologico-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/branding-Aplicacion-de-concepto-de-campana-a-multiples-piezas-como-Display.jpg": {
+    "base": "/img/2020-07-branding-aplicacion-de-concepto-de-campana-a-multiples-piezas-como-display",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/cosmetiqueras-elaborada-en-clear-con-impresion-en-tela-min.jpg": {
+    "base": "/img/2020-07-cosmetiqueras-elaborada-en-clear-con-impresion-en-tela-min",
+    "w": 591,
+    "h": 569,
+    "widths": [
+      591
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/delantales-delantal-impreso-a-full-color-min.jpg": {
+    "base": "/img/2020-07-delantales-delantal-impreso-a-full-color-min",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/diseno-ambiente-comercial-diseno-de-puntos-de-atencion-al-cliente.jpg": {
+    "base": "/img/2020-07-diseno-ambiente-comercial-diseno-de-puntos-de-atencion-al-cliente",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/diseno-de-campana-adaptacion-de-key-visual-a-diferentes-piezas-graficas.jpg": {
+    "base": "/img/2020-07-diseno-de-campana-adaptacion-de-key-visual-a-diferentes-piezas-graficas",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/diseno-de-empaques-desarrollo-de-concepto-y-funcionalidad-de-empaques.jpg": {
+    "base": "/img/2020-07-diseno-de-empaques-desarrollo-de-concepto-y-funcionalidad-de-empaques",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/diseno-de-exhibidores-conceptualizacion-de-mueble-para-lanzamiento-de-marca-con-lineamientos-del-concepto-del-lanzamiento.jpg": {
+    "base": "/img/2020-07-diseno-de-exhibidores-conceptualizacion-de-mueble-para-lanzamiento-de-marca-con-lineamientos-del-concepto-del-lanzamiento",
+    "w": 2048,
+    "h": 3734,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/diseno-de-experiencias-desarrollo-de-juego-conceptual-adaptado-a-la-cultura-organizacional-para-generar-conexion-con-empleados.jpg": {
+    "base": "/img/2020-07-diseno-de-experiencias-desarrollo-de-juego-conceptual-adaptado-a-la-cultura-organizacional-para-generar-conexion-con-empleados",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/diseno-de-impresos-generacion-de-experiencias-de-usuario-a-traves-del-dise%C3%B1o-de-elementos-funcionales-como-cuadernos-personalizados.jpg": {
+    "base": "/img/2020-07-diseno-de-impresos-generacion-de-experiencias-de-usuario-a-traves-del-dise-c3-b1o-de-elementos-funcionales-como-cuadernos-personalizados",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/diseno-exhibidores-conceptualizacion-y-dise%C3%B1o-funcional-de-muebles-en-carton.jpg": {
+    "base": "/img/2020-07-diseno-exhibidores-conceptualizacion-y-dise-c3-b1o-funcional-de-muebles-en-carton",
+    "w": 1000,
+    "h": 1388,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/diseno-material-pop-Dise%C3%B1o-de-chispas-o-saltarines.jpg": {
+    "base": "/img/2020-07-diseno-material-pop-dise-c3-b1o-de-chispas-o-saltarines",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/diseno-paginas-web-paginas-corporativas.jpg": {
+    "base": "/img/2020-07-diseno-paginas-web-paginas-corporativas",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/exito-1.jpg": {
+    "base": "/img/2020-07-exito-1",
+    "w": 1908,
+    "h": 832,
+    "widths": [
+      640,
+      1280,
+      1908
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/loncheras-rectangle-lunch-bag-min.jpg": {
+    "base": "/img/2020-07-loncheras-rectangle-lunch-bag-min",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/marca-maletasl-color-1-cara.jpg": {
+    "base": "/img/2020-07-marca-maletasl-color-1-cara",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/neceser-ideal-para-llevar-cosmeticos.jpg": {
+    "base": "/img/2020-07-neceser-ideal-para-llevar-cosmeticos",
+    "w": 395,
+    "h": 395,
+    "widths": [
+      395
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/organizadores-Tula-para-cosmeticos-min.jpg": {
+    "base": "/img/2020-07-organizadores-tula-para-cosmeticos-min",
+    "w": 3456,
+    "h": 3456,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/peluches-replica-de-Vaca.jpg": {
+    "base": "/img/2020-07-peluches-replica-de-vaca",
+    "w": 1000,
+    "h": 1000,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/07/portavasos-en-acero-con-marcacion-laser-coca-cola.jpg": {
+    "base": "/img/2020-07-portavasos-en-acero-con-marcacion-laser-coca-cola",
+    "w": 674,
+    "h": 562,
+    "widths": [
+      674
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/08/btl-3.jpg": {
+    "base": "/img/2020-08-btl-3",
+    "w": 610,
+    "h": 298,
+    "widths": [
+      610
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/08/detto-1.jpg": {
+    "base": "/img/2020-08-detto-1",
+    "w": 558,
+    "h": 558,
+    "widths": [
+      558
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/08/detto-2.jpg": {
+    "base": "/img/2020-08-detto-2",
+    "w": 558,
+    "h": 558,
+    "widths": [
+      558
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/08/detto-3.jpg": {
+    "base": "/img/2020-08-detto-3",
+    "w": 558,
+    "h": 558,
+    "widths": [
+      558
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/08/detto-4.jpg": {
+    "base": "/img/2020-08-detto-4",
+    "w": 558,
+    "h": 558,
+    "widths": [
+      558
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/08/detto-5.jpg": {
+    "base": "/img/2020-08-detto-5",
+    "w": 558,
+    "h": 558,
+    "widths": [
+      558
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/08/detto-6.jpg": {
+    "base": "/img/2020-08-detto-6",
+    "w": 558,
+    "h": 558,
+    "widths": [
+      558
+    ]
+  },
+  "https://www.imagenesgraficas.com/wp-content/uploads/2020/08/dettol.png": {
+    "base": "/img/2020-08-dettol",
+    "w": 186,
+    "h": 237,
+    "widths": [
+      186
+    ]
+  }
+}

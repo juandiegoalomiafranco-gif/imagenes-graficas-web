@@ -96,6 +96,28 @@ describe("POST /api/contacto", () => {
     expect(res.status).toBe(413);
   });
 
+  it("415 si el Content-Type no es application/json", async () => {
+    const res = await POST(req(JSON.stringify(valido), { headers: { "content-type": "text/plain" } }));
+    expect(res.status).toBe(415);
+    expect(sendMail).not.toHaveBeenCalled();
+  });
+
+  it("400 si el teléfono es excesivamente largo", async () => {
+    const res = await POST(req({ ...valido, telefono: "3" + " ".repeat(60) + "1234567" }));
+    expect(res.status).toBe(400);
+    expect(sendMail).not.toHaveBeenCalled();
+  });
+
+  it("las respuestas son JSON, sin caché y sin detalles internos", async () => {
+    const ok = await POST(req(valido));
+    expect(ok.headers.get("content-type")).toMatch(/^application\/json/);
+    expect(ok.headers.get("cache-control")).toBe("no-store");
+    sendMail.mockRejectedValue(new Error("Resend 401 key=re_abcdefghij1234"));
+    const mal = await POST(req(valido));
+    expect(mal.headers.get("content-type")).toMatch(/^application\/json/);
+    expect(await mal.text()).not.toMatch(/Resend|re_|key/i);
+  });
+
   it("405 para GET y otros métodos, con Allow", async () => {
     const res = await GET(new Request("http://localhost/api/contacto"));
     expect(res.status).toBe(405);

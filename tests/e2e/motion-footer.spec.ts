@@ -102,7 +102,7 @@ test.describe("footer revelado", () => {
   test("newsletter: 503 not_configured muestra el correo de mercadeo", async ({ page }) => {
     await listo(page);
     await page.route("**/api/newsletter", (r) =>
-      r.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "not_configured" }) }),
+      r.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ ok: false, reason: "not_configured" }) }),
     );
     await alFinal(page);
     const f = page.locator("footer[data-footer]");

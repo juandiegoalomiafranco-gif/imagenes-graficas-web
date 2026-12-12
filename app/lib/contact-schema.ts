@@ -29,7 +29,7 @@ export function validateEmail(v: string): boolean {
 
 function validatePhone(v: string): boolean {
   const digitos = v.replace(/\D/g, "").length;
-  return TELEFONO.test(v) && digitos >= 7 && digitos <= 15;
+  return v.length <= 30 && TELEFONO.test(v) && digitos >= 7 && digitos <= 15;
 }
 
 const texto = (v: unknown) => (typeof v === "string" ? v.trim() : "");

@@ -54,6 +54,8 @@ export async function readJsonBody(
   req: Request,
   maxBytes: number,
 ): Promise<{ ok: true; value: unknown } | { ok: false; response: Response }> {
+  const tipo = (req.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+  if (tipo !== "application/json") return { ok: false, response: jsonResponse({ ok: false }, 415) };
   const declarado = Number(req.headers.get("content-length"));
   if (Number.isFinite(declarado) && declarado > maxBytes) {
     return { ok: false, response: jsonResponse({ ok: false }, 413) };

@@ -60,7 +60,7 @@ function Newsletter() {
       else if (res.status === 400 || res.status === 422) setEstado("errorCorreo");
       else if (res.status === 503) {
         const body = await res.json().catch(() => null);
-        setEstado(body?.error === "not_configured" ? "noConfigurado" : "errorEnvio");
+        setEstado(body?.reason === "not_configured" ? "noConfigurado" : "errorEnvio");
       } else setEstado("errorEnvio");
     } catch {
       setEstado("errorEnvio");

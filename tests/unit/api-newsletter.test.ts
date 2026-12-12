@@ -69,6 +69,12 @@ describe("POST /api/newsletter", () => {
     expect((await POST(req({ correo: "ana@empresa.co", x: "a".repeat(5000) }))).status).toBe(413);
   });
 
+  it("415 si el Content-Type no es application/json", async () => {
+    const res = await POST(new Request("http://localhost/api/newsletter", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ correo: "ana@empresa.co" }) }));
+    expect(res.status).toBe(415);
+    expect(sendMail).not.toHaveBeenCalled();
+  });
+
   it("405 en otros métodos", async () => {
     const res = await GET(new Request("http://localhost/api/newsletter"));
     expect(res.status).toBe(405);

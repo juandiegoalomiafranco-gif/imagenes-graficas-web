@@ -1,10 +1,10 @@
 import type { Config } from "@react-router/dev/config";
+import { rutasPrerender } from "./app/content/rutas";
 
 export default {
   appDirectory: "app",
   ssr: false,
-  // Las rutas se amplían en tareas posteriores (líneas, blog, etc.).
   async prerender() {
-    return ["/"];
+    return rutasPrerender;
   },
 } satisfies Config;

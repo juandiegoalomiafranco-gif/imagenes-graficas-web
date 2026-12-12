@@ -54,7 +54,7 @@ function Newsletter() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, website }),
+        body: JSON.stringify({ correo: email, website }),
       });
       if (res.ok) setEstado("exito");
       else if (res.status === 400 || res.status === 422) setEstado("errorCorreo");

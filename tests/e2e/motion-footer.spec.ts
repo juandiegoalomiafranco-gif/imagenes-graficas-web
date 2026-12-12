@@ -96,7 +96,7 @@ test.describe("footer revelado", () => {
     await input.fill("a@b.co");
     await submit.click();
     await expect(f.locator("[data-newsletter-status]")).toContainText("Listo", { timeout: 4000 });
-    expect(cuerpo).toMatchObject({ email: "a@b.co", website: "" });
+    expect(cuerpo).toMatchObject({ correo: "a@b.co", website: "" });
   });
 
   test("newsletter: 503 not_configured muestra el correo de mercadeo", async ({ page }) => {

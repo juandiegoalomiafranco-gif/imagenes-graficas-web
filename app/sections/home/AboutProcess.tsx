@@ -16,18 +16,37 @@ export type ProcessStep = {
   icon: IconName;
   /** Texto corto de la pestaña de móvil; si falta se usa el título. */
   tab?: string;
-  /** Imagen del disco; si falta se usa la de `DISC_IMAGES` (R8: /heroes/img hasta la Tarea 12). */
-  image?: string;
 };
 
 type Props = { label: Lit; header: Lit; body: Lit; steps: ProcessStep[] };
 
-const DISC_IMAGES = [
-  "/heroes/img/mobiliario-tienda.jpg",
-  "/heroes/img/exhibicion-supermercado.jpg",
-  "/heroes/img/activacion-btl.jpg",
-  "/heroes/img/stand-torre.jpg",
-];
+/*
+ * Disco propio (spec §6, S06: "los iconos de los discos son propios"): un cilindro de línea
+ * dibujado en SVG, con el costado rayado y el icono del paso en perspectiva sobre la cara
+ * superior. Mismo formato que la referencia (371×268) sin usar sus imágenes.
+ */
+const DW = 371, DH = 268, CX = DW / 2, CY = 110, RX = 165, RY = 92, GROSOR = 52;
+const yInferior = (x: number, cy: number) => cy + RY * Math.sqrt(Math.max(0, 1 - ((x - CX) / RX) ** 2));
+const RAYADO = Array.from({ length: Math.floor((2 * RX - 8) / 7) }, (_, i) => CX - RX + 4 + i * 7)
+  .map((x) => `M${x.toFixed(1)} ${yInferior(x, CY).toFixed(1)}V${yInferior(x, CY + GROSOR).toFixed(1)}`)
+  .join("");
+const COSTADO = `M${CX - RX} ${CY}V${CY + GROSOR}A${RX} ${RY} 0 0 0 ${CX + RX} ${CY + GROSOR}V${CY}Z`;
+
+function DiscArt({ icon }: { icon: IconName }) {
+  return (
+    <div className="s06-art">
+      <svg viewBox={`0 0 ${DW} ${DH}`} aria-hidden="true" focusable="false">
+        <path d={COSTADO} className="s06-art__fill s06-art__line" />
+        <path d={RAYADO} className="s06-art__hatch" />
+        <ellipse cx={CX} cy={CY} rx={RX} ry={RY} className="s06-art__fill s06-art__line" />
+        <ellipse cx={CX} cy={CY} rx={RX * 0.72} ry={RY * 0.72} className="s06-art__line s06-art__line--soft" fill="none" />
+      </svg>
+      <span className="s06-art__icon" style={{ top: `${(CY / DH) * 100}%` }}>
+        <Icon name={icon} size={86} />
+      </span>
+    </div>
+  );
+}
 
 /** A21: rango de scroll de 300 px desde que el top de la columna cruza el 50 % del viewport. */
 const RANGE_PX = 300;
@@ -80,7 +99,7 @@ function StepTitle({ as: Tag, className, children }: { as: "h3" | "h4"; classNam
   );
 }
 
-function Disc({ index, y, active, reduced, src }: { index: number; y: MotionValue<number>; active: boolean; reduced: boolean; src: string }) {
+function Disc({ index, y, active, reduced, icon }: { index: number; y: MotionValue<number>; active: boolean; reduced: boolean; icon: IconName }) {
   return (
     <div className="s06-disc-cell" style={{ ["--row" as string]: index + 1 }}>
       <motion.div
@@ -92,7 +111,7 @@ function Disc({ index, y, active, reduced, src }: { index: number; y: MotionValu
         animate={{ filter: active ? "grayscale(0)" : "grayscale(1)" }}
         transition={reduced ? { duration: 0 } : { type: "spring", ...SPRING.nav }}
       >
-        <img src={src} alt="" loading="lazy" decoding="async" />
+        <DiscArt icon={icon} />
       </motion.div>
     </div>
   );
@@ -183,7 +202,6 @@ export function AboutProcess({ label, header, body, steps }: Props) {
     window.scrollTo({ top: top - 70 + ((i + 0.5) / steps.length) * span, behavior: reduced ? "auto" : "smooth" });
   };
 
-  const imageOf = (s: ProcessStep, i: number) => s.image ?? DISC_IMAGES[i % DISC_IMAGES.length];
   const tabOf = (s: ProcessStep) => s.tab ?? s.title.text;
 
   return (
@@ -224,7 +242,7 @@ export function AboutProcess({ label, header, body, steps }: Props) {
         ))}
         <div className="s06-discs" ref={colRef} data-s06-discs>
           {steps.map((s, i) => (
-            <Disc key={s.num} index={i} y={ys[i] ?? y3} active={activeDisc === i} reduced={reduced} src={imageOf(s, i)} />
+            <Disc key={s.num} index={i} y={ys[i] ?? y3} active={activeDisc === i} reduced={reduced} icon={s.icon} />
           ))}
         </div>
       </div>
@@ -263,7 +281,7 @@ export function AboutProcess({ label, header, body, steps }: Props) {
                 >
                   <div className="s06-panel__discwrap">
                     <div className="s06-panel__disc">
-                      <img src={imageOf(s, i)} alt="" loading="lazy" decoding="async" />
+                      <DiscArt icon={s.icon} />
                     </div>
                   </div>
                   <div className="s06-panel__text">

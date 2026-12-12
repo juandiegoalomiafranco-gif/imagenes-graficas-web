@@ -1,0 +1,105 @@
+/* S09 Carrusel de casos (A28 A29 A30). Superficie clara; tarjetas con foto tratada. */
+.cc {
+  --v: 1;
+  --tint-2: rgb(59 105 0 / 0.1);
+  --tint-cream: rgb(255 233 201 / 0.38);
+  --tint-grad: linear-gradient(rgb(255 162 0 / 0.02) 36%, rgb(179 113 52 / 0.7) 72%, rgb(69 34 0) 100%);
+  position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-stack);
+  padding: var(--spacing-section) var(--spacing-gutter);
+  background: var(--color-paper); color: var(--fg);
+}
+[data-palette="b"] .cc {
+  --tint-2: rgb(10 21 56 / 0.25);
+  --tint-cream: rgb(255 243 179 / 0.3);
+  --tint-grad: linear-gradient(rgb(255 214 2 / 0.02) 36%, rgb(10 21 56 / 0.5) 72%, rgb(10 21 56) 100%);
+}
+@media (width >= 45rem) { .cc { --v: 2; } }
+@media (width >= 75rem) { .cc { --v: 3; } }
+
+.cc__head { position: relative; display: grid; gap: 32px; padding-inline: calc(var(--spacing-inset) - var(--spacing-gutter)); }
+.cc__head-text { display: grid; gap: 32px; align-content: start; }
+.cc__title { margin: 0; }
+.cc__cta { display: flex; align-items: flex-end; }
+@media (width >= 75rem) {
+  .cc__head { grid-template-columns: repeat(4, 1fr); }
+  .cc__head-text { grid-column: 1 / 3; }
+  .cc__cta { grid-column: 3 / 5; padding-left: var(--spacing-col); }
+}
+
+.cc__stage { position: relative; }
+.cc__viewport { overflow: clip; }
+.cc__track { display: flex; gap: 4px; cursor: grab; touch-action: pan-y; }
+.cc__track:active { cursor: grabbing; }
+.cc__slide {
+  flex: 0 0 calc((100% - 4px * (var(--v) - 1)) / var(--v)); min-width: 0;
+  /* A28: entrada al montar, 400 ms con la curva iOS y 60 ms de escalón. Sin estilos en línea ocultos. */
+  animation: cc-in 400ms var(--ease-ios) backwards; animation-delay: calc(var(--i, 0) * 60ms);
+}
+@keyframes cc-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cc__slide { animation: none; } }
+
+/* Tarjeta (A30). `isolation` evita que los modos de fusión se mezclen con lo de detrás. */
+.cc__card {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  aspect-ratio: 467 / 463; padding: 24px 16px; isolation: isolate; overflow: hidden;
+  background: var(--color-ink-bg); color: var(--color-on-ink); text-decoration: none; user-select: none;
+}
+.cc__img, .cc__layer { position: absolute; inset: 0; }
+.cc__img {
+  width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none;
+  filter: brightness(1.05) contrast(1) saturate(0.4);
+  transition: filter var(--dur-card) var(--ease-spring-card);
+}
+.cc__layer { pointer-events: none; opacity: 1; transition: opacity var(--dur-card) var(--ease-spring-card); }
+.cc__layer[data-layer="gris"] { background: rgb(112 112 112 / 0.16); }
+.cc__layer[data-layer="tinte"] { background: var(--tint-2); mix-blend-mode: exclusion; }
+.cc__layer[data-layer="crema"] { background: var(--tint-cream); mix-blend-mode: overlay; }
+.cc__layer[data-layer="degradado"] { background: var(--tint-grad); opacity: 0.86; }
+.cc__layer[data-layer="velo"] { background: linear-gradient(to bottom, rgb(var(--scrim-rgb) / 0.6), transparent 40%); }
+
+.cc__title-card, .cc__meta { position: relative; margin: 0; transition: opacity var(--dur-card) var(--ease-spring-card), translate var(--dur-card) var(--ease-spring-card); }
+.cc__meta { display: grid; gap: 8px; }
+.cc__meta-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.cc__meta dt, .cc__meta dd { margin: 0; }
+.cc__meta dd { text-align: right; }
+
+.cc__card:focus-visible .cc__img { filter: brightness(1.05) contrast(1) saturate(0.9); }
+.cc__card:focus-visible .cc__layer { opacity: 0; }
+.cc__card:focus-visible .cc__title-card { opacity: 0; }
+.cc__card:focus-visible .cc__meta { opacity: 0; translate: -217px 0; }
+@media (hover: hover) {
+  .cc__card:hover .cc__img { filter: brightness(1.05) contrast(1) saturate(0.9); }
+  .cc__card:hover .cc__layer { opacity: 0; }
+  .cc__card:hover .cc__title-card { opacity: 0; }
+  .cc__card:hover .cc__meta { opacity: 0; translate: -217px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc__img, .cc__layer, .cc__title-card, .cc__meta { transition: none; }
+}
+
+/* Flechas (A29): botones de 40 px a 10 px de los bordes, centrados en la tarjeta. */
+.cc__arrow {
+  position: absolute; top: 50%; z-index: 2; translate: 0 -50%; display: grid; place-items: center;
+  width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--radius-round); cursor: pointer;
+  background: var(--color-accent); color: var(--color-on-accent);
+}
+.cc__arrow[data-dir="prev"] { left: 10px; }
+.cc__arrow[data-dir="next"] { right: 10px; }
+.cc__arrow[data-dir="prev"] svg { rotate: 180deg; }
+.cc__arrow:hover { background: var(--color-accent-hover); }
+.cc__arrow:active { background: var(--color-accent-press); }
+.cc__arrow[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+.cc__arrow:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; box-shadow: 0 0 0 2px var(--color-paper); }
+
+/* Puntos: destino táctil de 24 px con el punto de 6 px dentro. */
+.cc__dots-row { display: flex; justify-content: center; margin-top: 16px; }
+.cc__dots { display: inline-flex; padding: 0 10px; border-radius: var(--radius-dots); }
+.cc__dot { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cc__dot::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-muted); opacity: 0.5; transform: scale(1);
+  transition: background-color 200ms ease, opacity 300ms ease, transform 350ms var(--ease-ios);
+}
+.cc__dot[aria-current="true"]::before { background: var(--color-accent-on-light); opacity: 1; transform: scale(1.3); }
+@media (prefers-reduced-motion: reduce) { .cc__dot::before { transition: none; } }
+
+.cc__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

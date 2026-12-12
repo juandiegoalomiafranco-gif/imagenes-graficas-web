@@ -62,7 +62,8 @@ export function Navbar() {
       setSurface(superficieBajoNav());
       const y = window.scrollY;
       const compact = window.matchMedia("(width < 75rem)").matches;
-      if (!compact || y <= 63 || openRef.current) setHidden(false);
+      const focoDentro = Boolean(headerRef.current?.contains(document.activeElement));
+      if (!compact || y <= 63 || openRef.current || focoDentro) setHidden(false);
       else if (y > last) setHidden(true);
       else if (y < last) setHidden(false);
       last = y;

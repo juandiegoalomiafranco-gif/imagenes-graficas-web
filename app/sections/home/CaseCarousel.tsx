@@ -200,7 +200,6 @@ export function CaseCarousel({ cards, href = "/casos-de-exito" }: Props) {
               }}
             >
               {cards.map((card, i) => {
-                const idT = `${uid}-t${i}`;
                 const cuerpo = (
                   <>
                     <img
@@ -217,7 +216,7 @@ export function CaseCarousel({ cards, href = "/casos-de-exito" }: Props) {
                     <span className="cc__layer" data-layer="crema" aria-hidden="true" />
                     <span className="cc__layer" data-layer="degradado" aria-hidden="true" />
                     <span className="cc__layer" data-layer="velo" aria-hidden="true" />
-                    <h3 id={idT} className="cc__title-card t-h4">
+                    <h3 className="cc__title-card t-h4">
                       {card.title.text}
                     </h3>
                     <dl className="cc__meta">
@@ -242,7 +241,7 @@ export function CaseCarousel({ cards, href = "/casos-de-exito" }: Props) {
                     data-card
                   >
                     {card.href ? (
-                      <a className="cc__card" href={card.href} draggable={false} aria-labelledby={idT}>
+                      <a className="cc__card" href={card.href} draggable={false}>
                         {cuerpo}
                       </a>
                     ) : (

@@ -197,6 +197,7 @@ html.js .nav__enter:not([data-entered]) { opacity: 0.001; transform: translateY(
 .footer__col { display: flex; flex-direction: column; gap: 12px; }
 .footer__col-title { margin: 0; color: var(--color-muted-on-ink); }
 .footer__list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: var(--text-foot-link); line-height: var(--text-foot-link--line-height); letter-spacing: var(--text-foot-link--letter-spacing); }
+.footer__list > li > a { display: inline-block; padding-block: 1px; min-height: 24px; }
 .footer__sede { display: flex; flex-direction: column; margin-bottom: 8px; }
 .footer__social { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .footer__social a { display: inline-flex; width: 20px; height: 20px; color: #fff; }
@@ -231,6 +232,8 @@ html.js .nav__enter:not([data-entered]) { opacity: 0.001; transform: translateY(
 
 @media (width >= 45rem) { /* ≥720: footer fijo + espaciador de 100vh */
   .footer-spacer { display: block; height: 100vh; }
+  /* Páginas cortas: el contenido tapa por completo el footer fijo (el +1px evita un borde exacto en el viewport). */
+  .site-main { min-height: calc(100vh + 1px); }
   .footer { position: fixed; inset: 0; z-index: var(--z-footer); }
   .footer__content { height: 100%; }
   .footer__content { position: relative; }

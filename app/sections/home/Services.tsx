@@ -146,13 +146,11 @@ export function Services({ items, etiqueta = servicios.etiqueta, titulo = servic
                 className="svc__item"
                 href={`/soluciones/${l.slug}`}
                 data-service={l.slug}
-                aria-labelledby={`svc-${l.slug}-t`}
-                aria-describedby={`svc-${l.slug}-d`}
               >
                 <ServiceIcon name={ICONO[l.slug]} />
                 <div className="svc__text">
-                  <h3 id={`svc-${l.slug}-t`} className="svc__name t-h4">{l.nombre.text}</h3>
-                  <p id={`svc-${l.slug}-d`} className="svc__claim t-body">{l.claim.text}</p>
+                  <h3 className="svc__name t-h4">{l.nombre.text}</h3>
+                  <p className="svc__claim t-body">{l.claim.text}</p>
                 </div>
               </a>
             </li>

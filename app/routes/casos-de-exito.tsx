@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Picture } from "../components/ui/Picture";
 import { ctaFinal } from "../content/home";
 import { dettol, masCasos, pagina, proyectos } from "../content/casos";
 import { lineas } from "../content/lineas";
@@ -52,13 +53,22 @@ export default function Casos() {
       <div className="caso" data-surface="light">
         <button ref={disparador} type="button" className="caso__btn" data-drawer-trigger onClick={() => setAbierto(true)}>
           <span className="caso__media">
-            <img src={dettol.imagenes[0].src} alt="" loading="lazy" decoding="async" />
+            <Picture img={{ src: dettol.imagenes[0].src, alt: "" }} sizes="(min-width: 75rem) 66vw, 100vw" />
           </span>
           <span className="caso__text">
             <span className="caso__title t-h3">{dettol.cliente.text}</span>
             <span className="caso__more t-label">{microcopy.panel.abrir}</span>
           </span>
         </button>
+        {/* La acción y el resultado son la prueba del caso: visibles en la página, no solo en el panel. */}
+        <dl className="caso__datos">
+          {[dettol.accion, dettol.resultados].map((c) => (
+            <div key={c.etiqueta.text}>
+              <dt className="t-label">{c.etiqueta.text}</dt>
+              <dd className="t-body">{c.texto.text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
       <SideDrawer
         open={abierto}

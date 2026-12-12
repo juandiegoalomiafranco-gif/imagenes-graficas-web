@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router";
+import { Picture } from "../../components/ui/Picture";
 import { GridRails } from "../../components/layout/GridRails";
 import { PillButton } from "../../components/ui/PillButton";
 import { microcopy } from "../../content/microcopy";
@@ -16,6 +18,8 @@ export type FilterItem = {
   image: { src: string; alt?: string };
   /** Filas «etiqueta · valor» al pie de la tarjeta. */
   meta?: { label: string; value: string }[];
+  /** Si existe, el título es un enlace real (rastreable y con clic medio) a esa ruta. */
+  href?: string;
 };
 
 export type FilterEmptyState = { titulo: string; texto: string; accion?: string };
@@ -95,11 +99,19 @@ export function FilterGrid({ tabs, items, pageSize = 9, allId = FILTER_ALL, empt
           <ul className="fgrid__grid" key={tab} ref={gridRef}>
             {visible.map((item, i) => (
               <li key={item.id} className="fcard" data-card data-card-index={i} tabIndex={-1}>
-                <img className="fcard__img" src={item.image.src} alt={item.image.alt ?? ""} loading="lazy" decoding="async" />
+                <Picture
+                  img={{ src: item.image.src, alt: item.image.alt ?? "" }}
+                  className="fcard__img"
+                  sizes="(min-width: 75rem) 33vw, 100vw"
+                />
                 <span className="fcard__shade" aria-hidden="true" />
                 <div className="fcard__top">
                   <h3 className="fcard__title t-h4">
-                    {onSelect ? (
+                    {item.href ? (
+                      <Link to={item.href} className="fcard__action">
+                        {item.title}
+                      </Link>
+                    ) : onSelect ? (
                       <button type="button" className="fcard__action" onClick={() => onSelect(item)}>
                         {item.title}
                       </button>

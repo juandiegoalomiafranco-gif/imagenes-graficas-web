@@ -1,6 +1,6 @@
 /**
  * Lit visibles de cada página (spec §6–7) para `prerender-html.test`.
- * `listo:false` hasta que Task 12 construya la página; Task 13 exigirá todos en true.
+ * `listo:true`: la página está construida y `prerender-html.test` exige sus textos en el HTML.
  */
 import * as blog from "../content/blog";
 import * as casos from "../content/casos";
@@ -15,7 +15,7 @@ const publicos = (xs: Lit[]) => xs.filter((l) => !l.pending);
 
 export const paginas: Record<string, { lits: () => Lit[]; listo: boolean }> = {
   "/": {
-    listo: false,
+    listo: true,
     lits: () =>
       publicos([
         home.hero.prefijo,
@@ -35,33 +35,33 @@ export const paginas: Record<string, { lits: () => Lit[]; listo: boolean }> = {
       ]),
   },
   "/nosotros": {
-    listo: false,
+    listo: true,
     lits: () => publicos([nosotros.hero.titulo, nosotros.hero.texto, nosotros.equidad.titulo]),
   },
   "/soluciones": {
-    listo: false,
+    listo: true,
     lits: () => publicos([paginaSoluciones.titulo, paginaSoluciones.texto, ...lineas.flatMap((l) => [l.nombre, l.claim])]),
   },
   ...Object.fromEntries(
     lineas.map((l) => [
       `/soluciones/${l.slug}`,
       {
-        listo: false,
+        listo: true,
         lits: () => publicos([l.nombre, l.claim, ...items(l.queHacemos), ...items(l.comoLoHacemos)]),
       },
     ]),
   ),
   "/casos-de-exito": {
-    listo: false,
+    listo: true,
     lits: () => publicos([casos.pagina.titulo, casos.dettol.cliente, casos.dettol.reto.texto, casos.dettol.accion.texto]),
   },
-  "/blog": { listo: false, lits: () => publicos([blog.pagina.titulo, ...blog.posts.flatMap((p) => [p.titulo, p.extracto])]) },
+  "/blog": { listo: true, lits: () => publicos([blog.pagina.titulo, ...blog.posts.flatMap((p) => [p.titulo, p.extracto])]) },
   ...Object.fromEntries(
-    blog.posts.map((p) => [`/blog/${p.slug}`, { listo: false, lits: () => publicos([p.titulo, ...p.cuerpo]) }]),
+    blog.posts.map((p) => [`/blog/${p.slug}`, { listo: true, lits: () => publicos([p.titulo, ...p.cuerpo]) }]),
   ),
   "/contacto": {
-    listo: false,
+    listo: true,
     lits: () => publicos([contacto.titulo, contacto.texto, ...sedes.flatMap((s) => [s.direccion, s.telefono])]),
   },
-  "/politica-de-datos": { listo: false, lits: () => [] },
+  "/politica-de-datos": { listo: true, lits: () => [] },
 };

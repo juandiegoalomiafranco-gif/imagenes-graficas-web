@@ -1,3 +1,4 @@
+import { altTexto } from "../../content/types";
 import { useRef, useState } from "react";
 import { proyectos } from "../../content/casos";
 import { lineas, paginaSoluciones } from "../../content/lineas";
@@ -49,7 +50,7 @@ export default function PatternsLab() {
 
   return (
     <div>
-      <InnerHero title={hero.titulo.text} lead={hero.texto.text} image={{ src: hero.imagen.src, alt: hero.imagen.alt.text }} />
+      <InnerHero title={hero.titulo.text} lead={hero.texto.text} image={{ src: hero.imagen.src, alt: altTexto(hero.imagen) }} />
 
       <SplitHeader
         eyebrow={microcopy.secciones.sostenibilidad}

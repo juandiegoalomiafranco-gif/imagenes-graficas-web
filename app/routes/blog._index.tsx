@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router";
 import { categorias, pagina, posts } from "../content/blog";
 import { microcopy } from "../content/microcopy";
 import { FilterGrid, type FilterItem } from "../sections/pages/FilterGrid";
@@ -21,11 +20,11 @@ const items: (FilterItem & { slug: string })[] = categorias.flatMap((c) =>
       title: p.titulo.text,
       description: p.extracto.text,
       image: { src: p.imagen.src },
+      href: `/blog/${p.slug}`,
     })),
 );
 
 export default function Blog() {
-  const navigate = useNavigate();
   return (
     <>
       <InnerHero title={pagina.titulo.text} image={{ src: pagina.imagen.src }} />
@@ -35,7 +34,6 @@ export default function Blog() {
         pageSize={9}
         allId="todas"
         emptyState={microcopy.listado.sinArticulos}
-        onSelect={(it) => navigate(`/blog/${(it as (typeof items)[number]).slug}`)}
       />
       {publicados.map((p) => (
         <Pendiente key={p.slug} motivo={p.revision?.pending ?? p.pending} />

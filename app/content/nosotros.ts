@@ -16,7 +16,8 @@ export const hero = {
     "Somos la compañía de comunicación gráfica que soluciona de manera integral todas las necesidades para promocionar una marca, campaña o cualquier idea.",
     "aud:306",
   ),
-  imagen: { src: up("2020/06/fabrica.jpg"), alt: lit("La Fábrica de las Grandes Ideas", "man:816") } satisfies Img,
+  // La imagen "fabrica" del sitio actual es el eslogan con texto horneado; se usa una foto real de stand.
+  imagen: { src: "/heroes/img/stand-torre.jpg", alt: "" } satisfies Img,
 };
 
 /** P02: equidad e inclusión. */

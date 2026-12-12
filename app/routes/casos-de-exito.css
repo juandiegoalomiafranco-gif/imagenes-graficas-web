@@ -14,3 +14,7 @@
 .caso-detalle { margin: 0; display: grid; gap: 24px; }
 .caso-detalle dt { color: var(--fg-muted); }
 .caso-detalle dd { margin: 4px 0 0; }
+.caso__datos { margin: 32px 0 0; display: grid; gap: 24px; max-width: 1100px; }
+.caso__datos dt { color: var(--fg-muted); }
+.caso__datos dd { margin: 4px 0 0; }
+@media (width >= 45rem) { .caso__datos { grid-template-columns: 1fr 1fr; gap: 36px; } }

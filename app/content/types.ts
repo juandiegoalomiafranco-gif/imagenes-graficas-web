@@ -101,3 +101,6 @@ export type Post = {
 export const lit = (text: string, src: string, pending?: string): Lit =>
   pending ? { text, src, pending } : { text, src };
 export const up = (ruta: string) => UP + ruta;
+
+/** Texto alternativo de una imagen: el literal o "" si es decorativa. */
+export const altTexto = (img: Img): string => (typeof img.alt === "string" ? img.alt : img.alt.text);

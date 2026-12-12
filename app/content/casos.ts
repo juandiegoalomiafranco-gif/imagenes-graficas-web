@@ -15,7 +15,8 @@ export const pagina = {
     "Cifra «3º años» ambigua y redacción con erratas (aud:88, aud:199): IG debe confirmar el texto.",
   ),
   /** Fondo actual de la página: foto del equipo en la oficina (man:5841). */
-  imagen: { src: up("2020/07/exito-1.jpg"), alt: "" } satisfies Img,
+  // exito-1 es una foto de banco de imágenes; se usa un proyecto real de IG.
+  imagen: { src: "/heroes/img/stand-arco-carton.jpg", alt: "" } satisfies Img,
 };
 
 const fotosDettol: Img[] = [1, 2, 3, 4, 5, 6].map((n) => ({ src: up(`2020/08/detto-${n}.jpg`), alt: "" }));

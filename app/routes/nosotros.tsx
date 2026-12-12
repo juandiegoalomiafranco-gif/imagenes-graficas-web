@@ -1,3 +1,4 @@
+import { altTexto } from "../content/types";
 import { useRef, useState } from "react";
 import { ctaFinal } from "../content/home";
 import { microcopy } from "../content/microcopy";
@@ -59,7 +60,7 @@ export default function Nosotros() {
 
   return (
     <>
-      <InnerHero title={hero.titulo.text} lead={hero.texto.text} image={{ src: hero.imagen.src, alt: hero.imagen.alt.text }} />
+      <InnerHero title={hero.titulo.text} lead={hero.texto.text} image={{ src: hero.imagen.src, alt: altTexto(hero.imagen) }} />
 
       <SplitHeader eyebrow={microcopy.secciones.sostenibilidad} title={equidad.titulo.text} lead={equidad.comfandi.texto.text} action={{ label: equidad.comfandi.enlace.etiqueta.text, href: equidad.comfandi.enlace.href }} />
       <ValueCards items={equidadItems} label={equidad.titulo.text} />

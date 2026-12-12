@@ -1,0 +1,17 @@
+/* S02 Declaración (A11 A12). Alto 80vh. */
+.statement {
+  position: relative; height: 80vh; height: var(--spacing-band); display: grid; place-items: center;
+  padding: 0 var(--spacing-inset); background: var(--color-paper); color: var(--fg);
+}
+.statement__text {
+  margin: 0; max-width: 710px; text-align: center;
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: var(--text-statement); line-height: var(--text-statement--line-height); letter-spacing: var(--text-statement--letter-spacing);
+}
+@media (width >= 45rem) and (width < 75rem) { .statement__text { max-width: 500px; } }
+.statement__w { display: inline-block; white-space: nowrap; }
+/* A12: el destello entra al instante (transition: none) y vuelve en 300 ms lineales al quitar la clase. */
+.statement__l { transition: color var(--dur-flash-back, 300ms) linear, box-shadow var(--dur-flash-back, 300ms) linear; }
+.statement__l.is-flash { color: var(--color-accent); transition: none; }
+/* Paleta B: el amarillo sobre claro no se lee como texto; efecto marcador (sistema-diseno § 5.6). */
+:where([data-palette="b"]) .statement__l.is-flash { color: inherit; box-shadow: inset 0 -0.32em 0 var(--color-accent); }

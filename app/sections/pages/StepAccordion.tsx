@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from "react";
+import { useMotionPolicy } from "../../motion/policy";
 import { GridRails } from "../../components/layout/GridRails";
 import { Eyebrow } from "../../components/ui/Eyebrow";
 import type { Item } from "../../content/types";
@@ -16,18 +17,6 @@ type Props = {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-  return reduced;
-}
-
 /**
  * P03 · Acordeón de proceso. Desktop: 4 columnas de 440 px; la activa se expande (transición de
  * 900 ms) y las demás se pliegan a 40 px. Phone/tablet: lista vertical con línea de progreso.
@@ -38,7 +27,7 @@ export function StepAccordion({ eyebrow, title, items, autoAdvanceMs = 8000 }: P
   const uid = useId();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const reduced = useReducedMotion();
+  const reduced = useMotionPolicy() === "gentle"; // D13: sin bucle de avance automático
   const n = items.length;
 
   useEffect(() => {

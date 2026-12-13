@@ -4,12 +4,14 @@ import { GridRails } from "../../components/layout/GridRails";
 import { Eyebrow } from "../../components/ui/Eyebrow";
 import { PillButton } from "../../components/ui/PillButton";
 import type { Cifra, Lit } from "../../content/types";
+import { FADE } from "../../motion/tokens";
+import { getMotionPolicy } from "../../motion/policy";
 import "./stats.css";
 
 /** A24: conteo lineal de 1,5 s, ≈50 ms de retardo. */
 const COUNT = { duration: 1.5, delay: 0.05 } as const;
-/** A25 (estimación): spring k650 c43 del contenedor de cada cifra. */
-const BOX_SPRING = { type: "spring", stiffness: 650, damping: 43 } as const;
+/** A25 (estimación): spring k650 c43 del contenedor de cada cifra, con 0,19 s de retardo. */
+const BOX_SPRING = { type: "spring", stiffness: 650, damping: 43, delay: 0.19 } as const;
 
 /** AspektaVF no trae «²»: se pinta como «m» + <sup> con «2» dibujado por CSS; el «²» real queda oculto para conservar el texto. */
 function renderSuffix(suffix: string) {
@@ -26,7 +28,9 @@ function renderSuffix(suffix: string) {
   );
 }
 
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Política D13: con `gentle` los contadores muestran el valor final y la caja solo hace fundido. */
+const gentle = () => getMotionPolicy() === "gentle";
 
 /** Formato es-CO: punto de miles. (`Intl` con es-CO no agrupa los números de 4 cifras.) */
 export function formatMiles(n: number) {
@@ -43,7 +47,7 @@ function Counter({ item }: { item: Cifra }) {
 
   useEffect(() => {
     const el = num.current;
-    if (!el || reducedMotion()) return;
+    if (!el || gentle()) return;
     const write = (v: number) => {
       el.textContent = formatMiles(v);
     };
@@ -87,15 +91,14 @@ function StatBox({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (reducedMotion()) {
-      el.setAttribute("data-revealed", "");
-      return;
-    }
+    const soft = gentle();
     let current: { stop: () => void } | null = null;
     const stop = inView(
       el,
       () => {
-        current = animate(el, { opacity: [0.001, 1], y: [26, 0], scale: [0.9, 1] }, BOX_SPRING);
+        current = soft
+          ? animate(el, { opacity: [0.001, 1] }, { ...FADE, delay: BOX_SPRING.delay })
+          : animate(el, { opacity: [0.001, 1], y: [26, 0], scale: [0.9, 1] }, BOX_SPRING);
         (current as unknown as Promise<void>).then(() => el.setAttribute("data-revealed", ""));
         queueMicrotask(() => stop());
       },

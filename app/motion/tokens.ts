@@ -10,6 +10,9 @@ export const SPRING = {
   eyebrow: { stiffness: 540, damping: 64 },
 } as const;
 
+/** Suavizado de todo valor ligado al scroll (A13/A21/A32; estimación k235 c70, sobreamortiguado). */
+export const SCROLL_SMOOTH = { stiffness: 235, damping: 70 } as const;
+
 export const EASE = {
   ui: [0.4, 0, 0.2, 1],
   word: [0.11, 0.72, 0, 1],

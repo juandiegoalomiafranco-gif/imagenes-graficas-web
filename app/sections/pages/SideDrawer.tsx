@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { microcopy } from "../../content/microcopy";
 import { useLenis } from "../../motion/LenisProvider";
+import { allowsTransformMotion, getMotionPolicy } from "../../motion/policy";
 import "./patterns.css";
 
 type Props = {
@@ -19,6 +20,8 @@ type Props = {
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const EXIT_MS = 700;
+/** Política `gentle` (D13): el panel solo se funde (sin deslizarse); coincide con patterns.css. */
+const EXIT_MS_GENTLE = 500;
 
 /**
  * P09 · Panel lateral (576 px en tablet y desktop, 312 en phone). Cierra con Esc, con la X o con
@@ -54,8 +57,7 @@ export function SideDrawer({ open, onClose, title, subtitle, image, returnFocusT
     const target = returnFocusTo?.current ?? restoreRef.current;
     if (target?.isConnected && restoreRef.current !== null) target.focus();
     restoreRef.current = null;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t = window.setTimeout(() => setRender(false), reduced ? 0 : EXIT_MS);
+    const t = window.setTimeout(() => setRender(false), allowsTransformMotion(getMotionPolicy()) ? EXIT_MS : EXIT_MS_GENTLE);
     return () => window.clearTimeout(t);
   }, [open, returnFocusTo]);
 

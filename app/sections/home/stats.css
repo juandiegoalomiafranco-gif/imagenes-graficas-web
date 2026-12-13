@@ -19,7 +19,7 @@
 
 html.js [data-stat-box]:not([data-revealed]) { opacity: 0.001; transform: translateY(26px) scale(0.9); }
 @media (prefers-reduced-motion: reduce) {
-  html.js [data-stat-box]:not([data-revealed]) { opacity: 1; transform: none; }
+  html.js [data-stat-box]:not([data-revealed]) { transform: none; }
 }
 
 @media (width >= 45rem) { /* tablet */

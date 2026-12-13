@@ -254,10 +254,11 @@
     outline-color: #fbfbfb;
     box-shadow: 0 0 0 6px rgb(var(--scrim-rgb) / 0.9);  /* doble anillo: oscuro + claro + oscuro */
   }
-  /* Red de seguridad para animaciones CSS (marquee, etc.). Los hovers de color se mantienen;
-     motion/react se controla con useReducedMotion (AN-2.0, fichas A01–A39). */
+  /* D13 «término medio»: cada componente quita sus desplazamientos, zooms y bucles en su propio
+     @media (prefers-reduced-motion: reduce); los fundidos de opacidad (también los de @keyframes,
+     como la secuencia del hero) y los cambios de color se mantienen. Aquí solo se desactiva el scroll
+     suave nativo de CSS (el de Lenis sigue activo). */
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important;
-      scroll-behavior: auto !important; }
+    *, *::before, *::after { scroll-behavior: auto !important; }
   }
 }

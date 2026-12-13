@@ -19,7 +19,7 @@
 - Escala tipográfica y espaciados: la de `docs/clon/analisis/home-secciones.md` → "Tokens globales". Por ejemplo, H1 78.88/59.04/47.04, H2 64/56/42.08 y cuerpo 17.6/17.6/18.08 px.
 - Retícula: márgenes de 16 px (8 en phone), sin contenedor estrecho (máximo 1920), rieles de 1 px. Esquinas rectas salvo controles (radio 40 en píldoras, 99 en el campo de email, círculos de 40–42 px).
 - Alturas: hero 100vh; S02 y S10 80vh; footer fijo revelado de 100vh en tablet y desktop y en el flujo normal en phone.
-- Valores de movimiento: los de `docs/clon/analisis/animaciones.md` (tabla §1 y fichas §2). Todo el movimiento respeta `prefers-reduced-motion`: sin movimiento y con el contenido en su estado final.
+- Valores de movimiento: los de `docs/clon/analisis/animaciones.md` (tabla §1 y fichas §2). Todo el movimiento respeta `prefers-reduced-motion` según D13: solo fundidos de opacidad y color, Lenis activo y el contenido en su estado final.
 - El HTML prerenderizado debe contener todo el texto visible. Ningún contenido puede depender de JS para existir.
 - Sin claves en el bundle del cliente. Los mapas son enlaces `https://www.google.com/maps/search/?api=1&query=…` sin API key.
 - `lang="es-CO"`, sin `hreflang`.
@@ -27,7 +27,7 @@
 
 ## Review Focus
 
-1. **Movimiento reducido:** con `prefers-reduced-motion: reduce`, todo el texto se ve. Las letras de S02 a opacidad 1, los contadores con su valor final, la palabra rotatoria fija y el footer accesible. Prueba en la Tarea 13, `reduced-motion.spec`.
+1. **Movimiento reducido (D13):** con `prefers-reduced-motion: reduce`, todo el texto se ve (a opacidad 1 al entrar en pantalla), sin desplazamientos ni escalas y con Lenis activo. Las letras de S02 siguen el scroll solo con opacidad, los contadores con su valor final, la palabra rotatoria fija y el footer accesible. Prueba en la Tarea 13, `reduced-motion.spec`.
 2. **Sin JS o antes de hidratar:** el HTML prerenderizado contiene el texto de cada sección. Los estados `initial` de motion no pueden dejar `opacity:0` en el HTML del servidor. Prueba en la Tarea 3, `prerender-html.test`.
 3. **Teclado dentro del footer fijo y del nav que se oculta:** al tabular hasta un enlace del footer, este se vuelve visible, y el nav oculto reaparece cuando recibe el foco. Prueba en la Tarea 13, `a11y.spec`.
 4. **Formulario en malas condiciones:** doble envío, red caída, campo trampa lleno, casilla Ley 1581 sin marcar y teléfono con formato internacional. Prueba en la Tarea 11.
@@ -51,6 +51,7 @@
 | D10 | **Prototipos anteriores** en `public/heroes/*.html` | Mantenerlos accesibles en `/heroes/` o quitarlos (las imágenes de `public/heroes/img/` se reutilizan). | Mantenerlos hasta el cierre |
 | D11 | **Dominio y WordPress** | (a) Por ahora solo vistas previas: la IntraNet (`/index.php/intranet/`, login de WordPress) y los PDF siguen enlazados con URL absoluta a www.imagenesgraficas.com. (b) Planear ya la migración: decidir adónde va WordPress (p. ej. un subdominio para la IntraNet), copiar los PDF, definir quién controla el DNS y excluir la IntraNet de las 301. | (a) en este proyecto y (b) como paso aparte |
 | D12 | **Analítica y cookies** | Sin analítica al lanzar, sin banner y con política de cookies breve que redacta y aprueba IG. O con analítica, banner de consentimiento (Ley 1581) y política acorde. | Sin analítica al lanzar |
+| D13 | **Movimiento reducido** | (a) Quitar todo movimiento y apagar Lenis (plan original). (b) Término medio: con la preferencia se mantienen Lenis, los fundidos de opacidad y los cambios de color, y se quitan desplazamientos, zoom, escalas, rotaciones, parallax, marquee y palabra rotatoria (contadores con valor final). | (b), política `gentle` en `app/motion/policy.ts` |
 
 Si se elige D2-B o D2-C, cambian las Tareas 1 y 3. El resto del plan sigue igual.
 
@@ -60,6 +61,7 @@ Si se elige D2-B o D2-C, cambian las Tareas 1 y 3. El resto del plan sigue igual
 - D6 = 1.500 / 6.500 m² / 460.000, sin año de fundación. D7 = nombres en texto.
 - D8 = clave tachada (el 2026-11-29). La rotación queda pendiente en manos de IG.
 - D9 = aprobado. D10 = mantener. D11 = solo vistas previas. D12 = sin analítica y sin `/politica-de-cookies` hasta tener el texto de IG.
+- D13 (2026-12-13) = (b) término medio: con «Reducir movimiento» Lenis sigue activo; solo fundidos de opacidad y color; sin desplazamientos, escalas, zoom, parallax ni bucles.
 
 **Reglas del chequeo previo** (también en el registro de avance de la ejecución):
 - R1. Las Tareas 6 a 11 corren en paralelo, cada una en su propio worktree de git, y el coordinador las integra en orden.
@@ -183,7 +185,7 @@ Orden: Tareas 4 y 5 en secuencia. Después las Tareas 6 a 11 **en paralelo** (su
 - Produces:
   - `SPRING = { nav: {stiffness:200, damping:30}, appear: {stiffness:500, damping:80}, button: {stiffness:505, damping:36}, eyebrow: {stiffness:540, damping:64} }`
   - `EASE = { ui: [0.4,0,0.2,1], word: [0.11,0.72,0,1], carousel: [0.32,0.72,0,1] }`
-  - `<LenisProvider>` (lerp 0.1, desactivado con movimiento reducido)
+  - `<LenisProvider>` (lerp 0.1; activo también con movimiento reducido, D13)
   - `<Reveal kind="fade"|"up"|"eyebrow" once? delay?>`
   - `<PillButton href arrow?>`, que pasa a `rgb(189,50,0)` en hover o al equivalente de la paleta B (A04, A09)
   - `<Eyebrow label>` (A16)

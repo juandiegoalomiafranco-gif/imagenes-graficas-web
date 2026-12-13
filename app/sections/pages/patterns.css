@@ -98,7 +98,10 @@
   .step[data-active="false"] .step__panel { transition: opacity 150ms var(--ease-material), visibility 0s linear 150ms; }
 }
 @media (width >= 75rem) and (prefers-reduced-motion: reduce) {
-  .step, .step__panel { transition: none; }
+  .step { transition: none; } /* el plegado es movimiento de layout; el fundido del texto (.step__panel) se mantiene */
+}
+@media (prefers-reduced-motion: reduce) {
+  .step[data-active="false"]:hover .step__num { transform: none; }
 }
 
 /* ---------- P06 · Banda de foto ---------- */
@@ -230,8 +233,10 @@
   .drawer__panel { width: 576px; }
   .drawer__media { height: 400px; }
 }
+/* D13 (gentle): el panel no se desliza; entra y sale con fundido de opacidad (500 ms, como el velo). */
 @media (prefers-reduced-motion: reduce) {
-  .drawer__overlay, .drawer__panel { transition: none; }
+  .drawer__panel { transform: none; opacity: 0; transition: opacity 500ms var(--ease-material); }
+  .drawer-root[data-state="open"] .drawer__panel { opacity: 1; }
 }
 
 /* ---------- P12 · Texto legal ---------- */

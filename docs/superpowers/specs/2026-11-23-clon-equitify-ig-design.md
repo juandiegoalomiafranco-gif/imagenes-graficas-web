@@ -154,7 +154,7 @@ P01 + P08 con pestañas Noticias / Artículos (las categorías actuales) y tarje
 ## 8. Animaciones
 
 Se implementan las 35 de `animaciones.md` con sus valores, con `motion/react`, Lenis y CSS, en el orden de integración de su §3. Diferencias deliberadas:
-- Todas respetan `prefers-reduced-motion`: el contenido queda visible y sin movimiento.
+- **Movimiento reducido (D13, 2026-12-13, «término medio»).** Con `prefers-reduced-motion: reduce` rige la política `gentle` (`app/motion/policy.ts`): se mantienen el scroll suave (Lenis queda activo), los fundidos de opacidad y los cambios de color; se quitan desplazamientos, zoom, escalas, rotaciones, parallax, marquee y la palabra rotatoria, que quedan en su estado final y visibles. Los contadores muestran su valor final. Los valores ligados al scroll comparten un único suavizado (`SCROLL_SMOOTH`, rigidez 235, amortiguación 70). Sin la preferencia, todo es igual que la referencia.
 - A38 (cursor oculto) no se replica.
 - A10 y A37 (vídeos) dependen de material de IG.
 

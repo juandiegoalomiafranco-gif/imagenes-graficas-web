@@ -170,18 +170,26 @@ test.describe("movimiento reducido", () => {
     await centrar(page, "[data-stat]:nth-child(1)");
     await page.waitForTimeout(200);
     await expect(contadores.first()).toHaveText("1.500");
-    const ops = await page.locator("[data-stat-box], [data-cta-line]").evaluateAll((ns) =>
-      ns.map((n) => +getComputedStyle(n).opacity),
-    );
-    expect(ops.every((o) => o === 1)).toBe(true);
+    // D13: la caja de cada cifra y las líneas del titular hacen solo fundido (opacidad 1, sin transform).
+    const bloques = page.locator("[data-stat-box], [data-cta-line]");
+    const n = await bloques.count();
+    for (let i = 0; i < n; i++) {
+      const b = bloques.nth(i);
+      await b.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      await expect.poll(() => b.evaluate((e) => +getComputedStyle(e).opacity), { timeout: 4000 }).toBe(1);
+      expect(await b.evaluate((e) => getComputedStyle(e).transform)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+    }
   });
 
-  test("P04 queda en su estado oscuro estático y S10 sin zoom", async ({ page }) => {
+  test("P04 sigue el scroll (color) y S10 sin zoom ni parallax", async ({ page }) => {
     await listo(page);
+    await page.waitForFunction(() => document.documentElement.classList.contains("lenis"));
     const top = await topDe(page, '[data-section="gradient-band"]');
-    await scrollA(page, top - page.viewportSize()!.height / 2);
-    await page.waitForTimeout(300);
-    expect(luminancia(await fondoDe(page))).toBeLessThan(0.1);
+    await scrollA(page, top - page.viewportSize()!.height + 100);
+    await page.waitForTimeout(500);
+    expect(luminancia(await fondoDe(page))).toBeLessThan(0.3);
+    await scrollA(page, top);
+    await expect.poll(async () => luminancia(await fondoDe(page)), { timeout: 4000 }).toBeGreaterThan(0.85);
     const t = await page.locator(".cta-band__img").evaluate((n) => getComputedStyle(n).transform);
     expect(t).toBe("none");
   });

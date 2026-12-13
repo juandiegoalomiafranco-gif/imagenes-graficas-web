@@ -16,8 +16,8 @@
 
 /* ---------- Estado inicial de A19 (solo con JS; ver StepTitle) ---------- */
 html.js [data-step-title]:not([data-revealed]) { opacity: 0; transform: translateX(-80px); }
-@media (prefers-reduced-motion: reduce) {
-  html.js [data-step-title]:not([data-revealed]) { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { /* D13: solo fundido */
+  html.js [data-step-title]:not([data-revealed]) { transform: none; }
 }
 
 /* ---------- S06 tablet y desktop ---------- */

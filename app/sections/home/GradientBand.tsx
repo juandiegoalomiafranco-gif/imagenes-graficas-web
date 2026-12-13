@@ -14,19 +14,16 @@ type Props = {
  * P04 · Banda de declaración con degradado ligado al scroll (100vh).
  * `--p` (0→1) = progreso con offset ["start end","start start"]: la banda entra por abajo oscura con
  * resplandor y al llegar arriba queda en `--color-paper`. Todo el color se resuelve en CSS desde `--p`
- * (gradient-band.css). Con movimiento reducido no se enlaza al scroll: queda el estado oscuro.
+ * (gradient-band.css). Política D13: el color sigue ligado al scroll con movimiento reducido; solo el
+ * resplandor deja de subir (sin translate; ver gradient-band.css).
  */
 export function GradientBand({ title, body, cta }: Props) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
 
   const write = (v: number) => ref.current?.style.setProperty("--p", String(Math.min(1, Math.max(0, v))));
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) write(v);
-  });
-  useEffect(() => {
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) write(scrollYProgress.get());
-  }, [scrollYProgress]);
+  useMotionValueEvent(scrollYProgress, "change", write);
+  useEffect(() => write(scrollYProgress.get()), [scrollYProgress]);
 
   return (
     <section className="gband" data-surface="dark" data-section="gradient-band" ref={ref}>

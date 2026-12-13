@@ -1,5 +1,6 @@
 import { animate, inView } from "motion/react";
 import { createElement, useEffect, useRef, type ElementType, type ReactNode } from "react";
+import { getMotionPolicy, useMotionPolicy } from "./policy";
 import { FADE, REVEAL_AMOUNT, REVEAL_FROM, SPRING } from "./tokens";
 
 export type RevealKind = "fade" | "up" | "eyebrow";
@@ -20,8 +21,15 @@ const TO = {
   eyebrow: { opacity: 1, x: 0, scale: 1 },
 } as const;
 
-function transitionFor(kind: RevealKind, delay: number) {
-  if (kind === "fade") return { ...FADE, delay };
+/** Política `gentle` (D13): solo el fundido de opacidad, sin y/x/scale. */
+const GENTLE_FROM = {
+  fade: { opacity: 0 },
+  up: { opacity: 0.001 },
+  eyebrow: { opacity: 0.2 },
+} as const;
+
+function transitionFor(kind: RevealKind, delay: number, gentle = false) {
+  if (kind === "fade" || gentle) return { ...FADE, delay };
   const s = kind === "up" ? SPRING.appear : SPRING.eyebrow;
   return { type: "spring" as const, ...s, delay };
 }
@@ -31,32 +39,33 @@ function transitionFor(kind: RevealKind, delay: number) {
  * SSR: el HTML sale sin estilos en línea ocultos. El estado inicial vive en CSS
  * (`html.js [data-reveal]:not([data-revealed])`, app.css); tras hidratar se anima con
  * keyframes explícitos y al terminar se marca `data-revealed`. Sin JS (sin `.js`) todo es
- * visible; con movimiento reducido no hay estado oculto ni animación.
+ * visible. Con movimiento reducido (`gentle`, D13) solo se hace el fundido de opacidad.
+ * El eyebrow observa su contenedor (`.eyebrow`, con overflow:hidden): el span ya está trasladado
+ * −155 px y dentro de la máscara nunca intersecaría.
  */
 export function Reveal({ kind, once, delay = 0, as = "div", className, children }: Props) {
   const ref = useRef<HTMLElement>(null);
   const repeat = once === undefined ? kind === "eyebrow" : !once;
+  const policy = useMotionPolicy();
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.setAttribute("data-revealed", "");
-      return;
-    }
-    const from = REVEAL_FROM[kind];
+    const gentle = getMotionPolicy() === "gentle";
+    const from = gentle ? GENTLE_FROM[kind] : REVEAL_FROM[kind];
     const fromKeys = Object.fromEntries(
       Object.entries(from).map(([k, v]) => [k, [v, (TO[kind] as Record<string, number>)[k]]]),
     );
+    const target = kind === "eyebrow" && el.parentElement ? el.parentElement : el;
     let current: { stop: () => void } | null = null;
 
     let stopInView: (() => void) | undefined;
     stopInView = inView(
-      el,
+      target,
       () => {
         current?.stop();
         el.removeAttribute("data-revealed");
-        const a = animate(el, fromKeys, transitionFor(kind, delay));
+        const a = animate(el, fromKeys, transitionFor(kind, delay, gentle));
         current = a;
         a.then(() => el.setAttribute("data-revealed", ""));
         if (!repeat) {
@@ -67,7 +76,7 @@ export function Reveal({ kind, once, delay = 0, as = "div", className, children 
         return () => {
           current?.stop();
           el.removeAttribute("data-revealed");
-          current = animate(el, from as Record<string, number>, transitionFor(kind, 0));
+          current = animate(el, from as Record<string, number>, transitionFor(kind, 0, gentle));
         };
       },
       { amount: REVEAL_AMOUNT[kind] },
@@ -76,7 +85,7 @@ export function Reveal({ kind, once, delay = 0, as = "div", className, children 
       stopInView?.();
       current?.stop();
     };
-  }, [kind, delay, repeat]);
+  }, [kind, delay, repeat, policy]);
 
   return createElement(as, { ref, className, "data-reveal": kind }, children);
 }

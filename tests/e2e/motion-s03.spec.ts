@@ -51,7 +51,7 @@ test.describe("S03 · A13", () => {
     await expect(page.locator('[data-lab="testimonios"]')).not.toContainText("Future");
   });
 
-  test("reduced motion: el título está a opacidad 1", async ({ browser, baseURL }) => {
+  test("reduced motion: Lenis activo, el título hace solo fundido (sin y) y llega a opacidad 1", async ({ browser, baseURL }) => {
     const ctx = await browser.newContext({ reducedMotion: "reduce", baseURL });
     const page = await ctx.newPage();
     await page.goto(RUTA);
@@ -60,8 +60,10 @@ test.describe("S03 · A13", () => {
     await titles.first().waitFor({ state: "attached" });
     const n = await titles.count();
     expect(n).toBeGreaterThan(0);
+    await page.waitForFunction(() => document.documentElement.classList.contains("lenis"));
     for (let i = 0; i < n; i++) {
-      await expect.poll(() => op(titles.nth(i))).toBe(1);
+      await titles.nth(i).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      await expect.poll(() => op(titles.nth(i)), { timeout: 4000 }).toBeGreaterThan(0.98);
       expect(await titles.nth(i).evaluate((e) => getComputedStyle(e).transform)).toBe("none");
     }
     await ctx.close();

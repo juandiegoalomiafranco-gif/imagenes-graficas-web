@@ -198,7 +198,9 @@ test.describe("texto en el DOM y visible con movimiento reducido", () => {
       const titulos = seccion.locator("h1, h2, h3").first();
       await titulos.scrollIntoViewIfNeeded();
       await expect(titulos, id).toBeVisible();
-      expect(await titulos.evaluate((n) => getComputedStyle(n).opacity), id).toBe("1");
+      // D13: fundido de opacidad al entrar, sin desplazamiento.
+      await expect.poll(() => titulos.evaluate((n) => getComputedStyle(n).opacity), { timeout: 4000, message: id }).toBe("1");
+      expect(await titulos.evaluate((n) => getComputedStyle(n).transform), id).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
     }
   });
 });

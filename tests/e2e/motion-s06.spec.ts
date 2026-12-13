@@ -104,8 +104,11 @@ test.describe("s06 con movimiento reducido", () => {
       await titulos.nth(i).scrollIntoViewIfNeeded();
       await expect(titulos.nth(i)).toBeVisible();
       await expect(cuerpos.nth(i)).toBeVisible();
-      const op = await titulos.nth(i).evaluate((n) => Number(getComputedStyle(n).opacity));
-      expect(op).toBe(1);
+      // D13: el título hace solo fundido de opacidad (sin x) al entrar.
+      await expect
+        .poll(() => titulos.nth(i).evaluate((n) => Number(getComputedStyle(n).opacity)), { timeout: 4000 })
+        .toBe(1);
+      expect(await titulos.nth(i).evaluate((n) => getComputedStyle(n).transform)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
     }
     if (w >= 720) {
       await page.locator("[data-s06-discs]").scrollIntoViewIfNeeded();

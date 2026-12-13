@@ -48,8 +48,9 @@
 html.js [data-reveal="fade"]:not([data-revealed]) { opacity: 0; }
 html.js [data-reveal="up"]:not([data-revealed]) { opacity: 0.001; transform: translateY(50px); }
 html.js [data-reveal="eyebrow"]:not([data-revealed]) { opacity: 0.2; transform: translateX(-155px) scale(0.8); }
+/* D13 (gentle): se mantiene el fundido de opacidad; se quitan desplazamientos y escalas. */
 @media (prefers-reduced-motion: reduce) {
-  html.js [data-reveal]:not([data-revealed]) { opacity: 1; transform: none; }
+  html.js [data-reveal]:not([data-revealed]) { transform: none; }
 }
 
 /* ---------- Rieles y marcadores (sistema-diseno § 5.5) ---------- */

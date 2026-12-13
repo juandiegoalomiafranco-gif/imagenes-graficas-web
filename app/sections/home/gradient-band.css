@@ -17,6 +17,7 @@
   opacity: calc(1 - max(0, (var(--p) - 0.5) * 2));
   transform: translateY(calc(var(--p) * -40%));
 }
+@media (prefers-reduced-motion: reduce) { .gband__glow { transform: none; } }
 .gband__content {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 32px;
   max-width: 760px; text-align: center;

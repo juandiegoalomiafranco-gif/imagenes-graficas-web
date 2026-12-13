@@ -99,15 +99,36 @@ test.describe("primitivas de layout", () => {
     await page.goto(RUTA);
     await page.waitForFunction(() => document.documentElement.classList.contains("js"));
     await page.locator("[data-reveal]").first().waitFor({ state: "attached" });
-    const ops = await page.locator("[data-reveal]").evaluateAll((els) =>
-      els.map((e) => [getComputedStyle(e).opacity, getComputedStyle(e).transform]),
-    );
-    expect(ops.length).toBeGreaterThanOrEqual(3);
-    for (const [o, t] of ops) {
-      expect(o).toBe("1");
-      expect(t === "none" || t === "matrix(1, 0, 0, 1, 0, 0)").toBe(true);
+    // D13 (gentle): solo fundido de opacidad; nunca hay transform, ni antes ni después de entrar.
+    const reveals = page.locator("[data-reveal]");
+    const n = await reveals.count();
+    expect(n).toBeGreaterThanOrEqual(3);
+    for (let i = 0; i < n; i++) {
+      const el = reveals.nth(i);
+      await el.scrollIntoViewIfNeeded();
+      expect(await el.evaluate((e) => getComputedStyle(e).transform)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+      await expect.poll(() => el.evaluate((e) => getComputedStyle(e).opacity), { timeout: 8000 }).toBe("1");
     }
     await ctx.close();
+  });
+
+  test("A16: el texto del eyebrow termina en opacidad 1 y x 0 al llegar a su sección", async ({ page }) => {
+    await page.goto(RUTA);
+    await page.waitForFunction(() => document.documentElement.classList.contains("js"));
+    const textos = page.locator(".eyebrow__text");
+    await textos.first().waitFor({ state: "attached" });
+    const n = await textos.count();
+    expect(n).toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) {
+      const el = textos.nth(i);
+      await el.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      await expect
+        .poll(() => el.evaluate((e) => {
+          const m = new DOMMatrix(getComputedStyle(e).transform);
+          return [Number(getComputedStyle(e).opacity), Math.round(m.m41), +m.a.toFixed(2)];
+        }), { timeout: 8000 })
+        .toEqual([1, 0, 1]);
+    }
   });
 
   test("el HTML inicial no trae opacity:0 en línea dentro de [data-reveal]", async ({ request }) => {

@@ -1,11 +1,12 @@
-import { animate, inView, LayoutGroup, motion, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { animate, inView, LayoutGroup, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import type { MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Eyebrow } from "../../components/ui/Eyebrow";
 import { Icon, type IconName } from "../../components/ui/Icon";
 import { GridRails } from "../../components/layout/GridRails";
 import { Reveal } from "../../motion/primitives";
-import { SPRING } from "../../motion/tokens";
+import { allowsTransformMotion, getMotionPolicy, useMotionPolicy } from "../../motion/policy";
+import { FADE, SCROLL_SMOOTH, SPRING } from "../../motion/tokens";
 import type { Lit } from "../../content/types";
 import "./about-process.css";
 
@@ -50,8 +51,8 @@ function DiscArt({ icon }: { icon: IconName }) {
 
 /** A21: rango de scroll de 300 px desde que el top de la columna cruza el 50 % del viewport. */
 const RANGE_PX = 300;
-/** Suavizado de valores ligados al scroll (animaciones.md § 2.0, estimación). */
-const SCROLL_SMOOTH = { stiffness: 200, damping: 60, mass: 1 };
+/** Posición final de cada disco (política `gentle`: sin parallax, en su sitio). */
+const DISC_FINAL = [46, 0, 0, 0] as const;
 /** A19 (estimación). */
 const SPRING_STEP = { type: "spring" as const, stiffness: 160, damping: 48 };
 /** Indicador de pestaña de A23 (estimación). */
@@ -66,23 +67,22 @@ function StepTitle({ as: Tag, className, children }: { as: "h3" | "h4"; classNam
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.setAttribute("data-revealed", "");
-      return;
-    }
+    const soft = getMotionPolicy() === "gentle"; // D13: solo fundido, sin x
     let current: { stop: () => void } | null = null;
     const stop = inView(
       el,
       () => {
         current?.stop();
         el.removeAttribute("data-revealed");
-        const a = animate(el, { opacity: [0, 1], x: [-80, 0] }, SPRING_STEP);
+        const a = soft
+          ? animate(el, { opacity: [0, 1] }, FADE)
+          : animate(el, { opacity: [0, 1], x: [-80, 0] }, SPRING_STEP);
         current = a;
         a.then(() => el.setAttribute("data-revealed", ""));
         return () => {
           current?.stop();
           el.removeAttribute("data-revealed");
-          current = animate(el, { opacity: 0, x: -80 }, SPRING_STEP);
+          current = soft ? animate(el, { opacity: 0 }, FADE) : animate(el, { opacity: 0, x: -80 }, SPRING_STEP);
         };
       },
       { amount: "some" },
@@ -99,17 +99,17 @@ function StepTitle({ as: Tag, className, children }: { as: "h3" | "h4"; classNam
   );
 }
 
-function Disc({ index, y, active, reduced, icon }: { index: number; y: MotionValue<number>; active: boolean; reduced: boolean; icon: IconName }) {
+function Disc({ index, y, active, moves, icon }: { index: number; y: MotionValue<number>; active: boolean; moves: boolean; icon: IconName }) {
   return (
     <div className="s06-disc-cell" style={{ ["--row" as string]: index + 1 }}>
       <motion.div
         className="s06-disc"
         data-disc={index + 1}
         data-active={active ? "" : undefined}
-        style={{ y }}
+        style={{ y: moves ? y : DISC_FINAL[index] }}
         initial={false}
         animate={{ filter: active ? "grayscale(0)" : "grayscale(1)" }}
-        transition={reduced ? { duration: 0 } : { type: "spring", ...SPRING.nav }}
+        transition={{ type: "spring", ...SPRING.nav }}
       >
         <DiscArt icon={icon} />
       </motion.div>
@@ -118,7 +118,8 @@ function Disc({ index, y, active, reduced, icon }: { index: number; y: MotionVal
 }
 
 export function AboutProcess({ label, header, body, steps }: Props) {
-  const reduced = !!useReducedMotion();
+  const policy = useMotionPolicy();
+  const moves = allowsTransformMotion(policy);
   const gridRef = useRef<HTMLDivElement>(null);
   const colRef = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<(HTMLElement | null)[]>([]);
@@ -130,54 +131,56 @@ export function AboutProcess({ label, header, body, steps }: Props) {
   const [activeDisc, setActiveDisc] = useState(-1);
   const [activeTab, setActiveTab] = useState(0);
 
-  // A21: progreso lineal 0→1 en 300 px, suavizado con un spring sobreamortiguado.
-  const smooth = useSpring(0, SCROLL_SMOOTH);
-  const reducedRef = useRef(reduced);
-  reducedRef.current = reduced;
+  // A21: progreso lineal 0→1 en 300 px desde que el top de la columna cruza el 50 % del viewport.
+  // `useScroll` con offset ["start 0.5","end 0.5"] va de 0 (top al 50 %) a 1 (base al 50 %), es decir
+  // sobre la altura de la columna; se reescala a 300 px y se suaviza con un spring sobreamortiguado.
+  const { scrollYProgress: colProgress } = useScroll({ target: colRef, offset: ["start 0.5", "end 0.5"] });
+  const rangeP = useTransform(colProgress, (v) => {
+    const h = colRef.current?.offsetHeight ?? 0;
+    return clamp((v * h) / RANGE_PX);
+  });
+  const smooth = useSpring(rangeP, SCROLL_SMOOTH);
 
+  // A22: activo = último bloque cuyo top ya pasó el 50 % del viewport. Cada paso lo observa un
+  // IntersectionObserver con el borde inferior de la raíz en el 50 %: el callback solo se dispara al
+  // cruzar esa línea (o al salir por arriba) y guarda si el top quedó por encima de ella.
   useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const vh = window.innerHeight;
-      const col = colRef.current;
-      if (visible(col)) {
-        const p = clamp((vh * 0.5 - col.getBoundingClientRect().top) / RANGE_PX);
-        if (reducedRef.current) smooth.jump(1);
-        else smooth.set(p);
-        // A22: activo = último bloque cuyo top ya pasó el 50 % del viewport.
+    const passed: boolean[] = [];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const i = stepRefs.current.indexOf(e.target as HTMLElement);
+          if (i < 0 || !visible(e.target as HTMLElement)) continue;
+          // rootBounds ya está recortada por rootMargin: su borde inferior es la línea del 50 %.
+          const linea = e.rootBounds?.bottom ?? window.innerHeight * 0.5;
+          passed[i] = e.boundingClientRect.top <= linea + 0.5;
+        }
         let a = -1;
-        stepRefs.current.forEach((el, i) => {
-          if (el && el.getBoundingClientRect().top <= vh * 0.5) a = i;
+        passed.forEach((p, i) => {
+          if (p) a = i;
         });
         setActiveDisc(a);
-      }
-      // A23: índice de paso = progreso dentro del tramo en que el panel está pegado.
-      const wrap = wrapRef.current;
-      const sticky = stickyRef.current;
-      if (visible(wrap) && visible(sticky)) {
-        const span = wrap.offsetHeight - sticky.offsetHeight;
-        const p = span > 0 ? clamp((70 - wrap.getBoundingClientRect().top) / span) : 0;
-        setActiveTab(Math.min(steps.length - 1, Math.floor(p * steps.length)));
-      }
-    };
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [steps.length, smooth]);
+      },
+      { rootMargin: "0px 0px -50% 0px" },
+    );
+    stepRefs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, [steps.length]);
 
-  // Con movimiento reducido los discos van directamente a su posición final.
-  useEffect(() => {
-    if (reduced) smooth.jump(1);
-  }, [reduced, smooth]);
+  // A23: índice de paso = progreso dentro del tramo en que el panel está pegado (phone).
+  // offset ["start 70px","end 70px"] → 0 con el top del bloque a 70 px, 1 con su base a 70 px;
+  // se reescala al tramo pegado (altura del bloque − altura del panel).
+  const { scrollYProgress: wrapProgress } = useScroll({ target: wrapRef, offset: ["start 70px", "end 70px"] });
+  const syncTab = (v: number) => {
+    const wrap = wrapRef.current;
+    const sticky = stickyRef.current;
+    if (!visible(wrap) || !visible(sticky)) return;
+    const span = wrap.offsetHeight - sticky.offsetHeight;
+    const p = span > 0 ? clamp((v * wrap.offsetHeight) / span) : 0;
+    setActiveTab(Math.min(steps.length - 1, Math.floor(p * steps.length)));
+  };
+  useMotionValueEvent(wrapProgress, "change", syncTab);
+  useEffect(() => syncTab(wrapProgress.get()), [wrapProgress, steps.length]);
 
   const y0 = useTransform(smooth, [0, 1], [0, 46]);
   const y1 = useTransform(smooth, [0, 1], [-160, 0]);
@@ -190,8 +193,8 @@ export function AboutProcess({ label, header, body, steps }: Props) {
     const bar = tabsRef.current;
     const tab = tabRefs.current[activeTab];
     if (!bar || !tab || bar.offsetParent === null) return;
-    bar.scrollTo({ left: Math.max(0, tab.offsetLeft - 8), behavior: reduced ? "auto" : "smooth" });
-  }, [activeTab, reduced]);
+    bar.scrollTo({ left: Math.max(0, tab.offsetLeft - 8), behavior: moves ? "smooth" : "auto" });
+  }, [activeTab, moves]);
 
   const goToStep = (i: number) => {
     const wrap = wrapRef.current;
@@ -199,7 +202,7 @@ export function AboutProcess({ label, header, body, steps }: Props) {
     if (!wrap || !sticky) return;
     const span = wrap.offsetHeight - sticky.offsetHeight;
     const top = wrap.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top - 70 + ((i + 0.5) / steps.length) * span, behavior: reduced ? "auto" : "smooth" });
+    window.scrollTo({ top: top - 70 + ((i + 0.5) / steps.length) * span, behavior: moves ? "smooth" : "auto" });
   };
 
   const tabOf = (s: ProcessStep) => s.tab ?? s.title.text;
@@ -242,7 +245,7 @@ export function AboutProcess({ label, header, body, steps }: Props) {
         ))}
         <div className="s06-discs" ref={colRef} data-s06-discs>
           {steps.map((s, i) => (
-            <Disc key={s.num} index={i} y={ys[i] ?? y3} active={activeDisc === i} reduced={reduced} icon={s.icon} />
+            <Disc key={s.num} index={i} y={ys[i] ?? y3} active={activeDisc === i} moves={moves} icon={s.icon} />
           ))}
         </div>
       </div>

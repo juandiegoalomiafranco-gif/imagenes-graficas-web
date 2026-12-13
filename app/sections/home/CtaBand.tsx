@@ -4,15 +4,16 @@ import { CornerMarkers } from "../../components/ui/CornerMarkers";
 import { GridRails } from "../../components/layout/GridRails";
 import { PillButton } from "../../components/ui/PillButton";
 import type { Img, Lit } from "../../content/types";
+import { allowsTransformMotion, getMotionPolicy } from "../../motion/policy";
+import { FADE, SCROLL_SMOOTH } from "../../motion/tokens";
 import "./cta-band.css";
 
-/** Suavizado de valores ligados al scroll (animaciones.md § 2.0, estimación). */
-const SCROLL_SMOOTH = { stiffness: 200, damping: 60, mass: 1 } as const;
 /** A33: spring ≈k200 c30; la línea 2 entra ≈25 ms después. */
 const LINE_SPRING = { type: "spring", stiffness: 200, damping: 30 } as const;
 const LINE_FROM = { opacity: 0.001, y: 44 } as const;
 
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Política D13: con `gentle` el titular solo hace fundido y la foto no hace zoom. */
+const gentle = () => getMotionPolicy() === "gentle";
 
 /** A33: una línea del titular; aparece y desaparece en ambos sentidos. Estado inicial en CSS (cta-band.css). */
 function Line({ index, children }: { index: number; children: React.ReactNode }) {
@@ -20,23 +21,24 @@ function Line({ index, children }: { index: number; children: React.ReactNode })
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (reducedMotion()) {
-      el.setAttribute("data-revealed", "");
-      return;
-    }
+    const soft = gentle();
     let current: { stop: () => void } | null = null;
     const stop = inView(
       el,
       () => {
         current?.stop();
         el.removeAttribute("data-revealed");
-        const a = animate(el, { opacity: [LINE_FROM.opacity, 1], y: [LINE_FROM.y, 0] }, { ...LINE_SPRING, delay: index * 0.025 });
+        const a = soft
+          ? animate(el, { opacity: [LINE_FROM.opacity, 1] }, { ...FADE, delay: index * 0.025 })
+          : animate(el, { opacity: [LINE_FROM.opacity, 1], y: [LINE_FROM.y, 0] }, { ...LINE_SPRING, delay: index * 0.025 });
         current = a;
         a.then(() => el.setAttribute("data-revealed", ""));
         return () => {
           current?.stop();
           el.removeAttribute("data-revealed");
-          current = animate(el, { ...LINE_FROM }, LINE_SPRING);
+          current = soft
+            ? animate(el, { opacity: LINE_FROM.opacity }, FADE)
+            : animate(el, { ...LINE_FROM }, LINE_SPRING);
         };
       },
       { amount: 0.3 },
@@ -68,7 +70,7 @@ export function CtaBand({ title, image, cta }: Props) {
   const scale = useTransform(useSpring(scrollYProgress, SCROLL_SMOOTH), [0, 1], [1.1, 1]);
 
   const write = (v: number) => {
-    if (img.current && !reducedMotion()) img.current.style.transform = `scale(${v})`;
+    if (img.current && allowsTransformMotion()) img.current.style.transform = `scale(${v})`;
   };
   useMotionValueEvent(scale, "change", write);
   useEffect(() => write(scale.get()), [scale]);

@@ -13,7 +13,7 @@ const HOLD_MS = 750; // A12 (estimación)
  * con `useScroll({ offset: ["start 0.9", "end 0.6"] })` sobre el titular y sin suavizado. Al llegar a 1
  * (solo hacia delante) la letra recibe `.is-flash` ~0.75 s y vuelve en 300 ms lineales.
  * SSR: el HTML lleva el texto completo sin estilos en línea; el control de opacidad se activa al hidratar.
- * Con movimiento reducido no se toca nada (todas las letras a opacidad 1, sin destello).
+ * Política D13: con movimiento reducido (`gentle`) se mantiene tal cual (solo opacidad y color).
  */
 export function Statement({ text }: { text: Lit }) {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -21,7 +21,7 @@ export function Statement({ text }: { text: Lit }) {
 
   useEffect(() => {
     const h = ref.current;
-    if (!h || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!h) return;
     const letters = Array.from(h.querySelectorAll<HTMLElement>("[data-letter]"));
     const n = letters.length;
     const prev = letters.map(() => BASE);

@@ -15,6 +15,13 @@ export const hero = {
   subtitulo: lit("¡Todo lo que su marca requiere bajo un mismo techo!", "aud:222"),
   /** D4: foto de la planta con zoom lento mientras llega el vídeo. */
   imagen: { src: "/heroes/img/planta.jpg", alt: "" } satisfies Img,
+  /** A10 provisional: secuencia en bucle (~28 s, como el vídeo de la referencia) con fotos reales de IG. */
+  fotos: [
+    { src: "/heroes/img/planta.jpg", alt: "" },
+    { src: "/heroes/img/stand-torre.jpg", alt: "" },
+    { src: "/heroes/img/exhibicion-supermercado.jpg", alt: "" },
+    { src: "/heroes/img/stand-arco-carton.jpg", alt: "" },
+  ] satisfies Img[],
   video: { pending: "Vídeo corto de la planta para el fondo del hero (spec §9.1, D4)." } satisfies Pendiente,
 };
 

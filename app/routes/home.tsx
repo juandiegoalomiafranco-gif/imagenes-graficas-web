@@ -54,7 +54,7 @@ export default function Home() {
         words={hero.palabras}
         prefix={hero.prefijo}
         subtitle={hero.subtitulo}
-        media={{ poster: hero.imagen.src }}
+        media={{ poster: hero.imagen.src, slides: hero.fotos }}
         cta={{ label: microcopy.cta.cotizar, href: "/contacto" }}
       />
       <Statement text={declaracion} />

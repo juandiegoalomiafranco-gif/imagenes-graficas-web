@@ -1,8 +1,10 @@
 import { animate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigationType } from "react-router";
 import { microcopy } from "../../content/microcopy";
 import { nombre } from "../../content/site";
+import { useLenis } from "../../motion/LenisProvider";
+import { allowsTransformMotion, getMotionPolicy } from "../../motion/policy";
 import { SPRING } from "../../motion/tokens";
 import { PillButton } from "../ui/PillButton";
 import { MobileMenu } from "./MobileMenu";
@@ -17,14 +19,14 @@ export const NAV_LINKS = [
 const BAND_Y = 31; // centro del nav de 63px (A02)
 
 /** Superficie bajo el nav: la primera sección con data-surface (de arriba abajo en z-order) en el punto (centro, 31px). */
-function superficieBajoNav(): "light" | "dark" {
+function superficieBajoNav(): "light" | "dark" | null {
   const x = Math.round(window.innerWidth / 2);
   for (const el of document.elementsFromPoint(x, BAND_Y)) {
     if (el === document.documentElement || el.closest("[data-nav-root]")) continue;
     const s = (el as HTMLElement).closest<HTMLElement>("[data-surface]");
     if (s && s !== document.documentElement) return s.dataset.surface === "light" ? "light" : "dark";
   }
-  return "dark";
+  return null; // p. ej. durante la View Transition: no hay página debajo; se conserva el tono actual
 }
 
 /** A01 entrada · A02 color según superficie · ocultar al bajar en <1200 · menú móvil (A05). */
@@ -41,7 +43,7 @@ export function Navbar() {
   useEffect(() => {
     const el = enterRef.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!allowsTransformMotion(getMotionPolicy())) {
       el.setAttribute("data-entered", "");
       return;
     }
@@ -54,12 +56,18 @@ export function Navbar() {
     return () => a.stop();
   }, []);
 
+  const tickRef = useRef<() => void>(() => {});
+  const { pathname, hash } = useLocation();
+  const navType = useNavigationType();
+  const lenis = useLenis();
+
   useEffect(() => {
     let raf = 0;
     let last = window.scrollY;
     const tick = () => {
       raf = 0;
-      setSurface(superficieBajoNav());
+      const s = superficieBajoNav();
+      if (s) setSurface(s);
       const y = window.scrollY;
       const compact = window.matchMedia("(width < 75rem)").matches;
       const focoDentro = Boolean(headerRef.current?.contains(document.activeElement));
@@ -71,6 +79,7 @@ export function Navbar() {
     const on = () => {
       if (!raf) raf = requestAnimationFrame(tick);
     };
+    tickRef.current = on;
     tick();
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
@@ -80,6 +89,27 @@ export function Navbar() {
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
+
+  // Tras cambiar de ruta (la página nueva puede tener otra superficie bajo el nav) se recalcula el tono
+  // sin esperar al scroll: en el siguiente frame, y de nuevo cuando termina la View Transition (800 ms).
+  useEffect(() => {
+    tickRef.current();
+    const t1 = window.setTimeout(() => tickRef.current(), 100);
+    const t2 = window.setTimeout(() => tickRef.current(), 900);
+    const t3 = window.setTimeout(() => tickRef.current(), 1400);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, [pathname]);
+
+  // Al navegar hacia delante, volver arriba (Lenis mantiene su propio scroll interno). En POP lo restaura ScrollRestoration.
+  useEffect(() => {
+    if (navType === "POP" || hash) return;
+    lenis?.scrollTo(0, { immediate: true, force: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   const tone = open ? "dark" : surface;
 
@@ -97,14 +127,14 @@ export function Navbar() {
         onFocusCapture={() => setHidden(false)}
       >
         <div ref={enterRef} className="nav__enter" data-nav-enter>
-          <Link className="nav__logo" to="/" aria-label={microcopy.nav.logo(nombre.text)}>
+          <Link className="nav__logo" to="/" viewTransition aria-label={microcopy.nav.logo(nombre.text)}>
             <img className="nav__logo-img nav__logo-img--blanco" src="/brand/logo-ig-blanco-trim.png" alt={nombre.text} width={175} height={43} />
             <img className="nav__logo-img nav__logo-img--oscuro" src="/brand/logo-ig-oscuro-trim.png" alt="" aria-hidden="true" width={175} height={43} />
           </Link>
           <nav className="nav__bar" aria-label={microcopy.nav.region}>
             <div className="nav__pill">
               {NAV_LINKS.map((l) => (
-                <Link key={l.href} className="nav__link t-label" to={l.href} data-nav-link>
+                <Link key={l.href} className="nav__link t-label" to={l.href} viewTransition data-nav-link>
                   {l.label}
                 </Link>
               ))}

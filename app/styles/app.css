@@ -89,11 +89,13 @@ html.js [data-reveal="eyebrow"]:not([data-revealed]) { opacity: 0.2; transform: 
 .pill__arrow { transition: rotate var(--dur-button) var(--ease-spring-button); }
 .pill:hover .pill__label, .pill:hover .pill__circle,
 .pill:focus-visible .pill__label, .pill:focus-visible .pill__circle { background-color: var(--color-accent-hover); }
-.pill:active .pill__label, .pill:active .pill__circle { background-color: var(--color-accent-press); }
 .pill:hover .pill__arrow, .pill:focus-visible .pill__arrow { rotate: -45deg; }
+/* Pulsado: vuelve al color base y la flecha a 0° (medido en la referencia, ~180 ms). Debe ir después del hover. */
+.pill:active .pill__label, .pill:active .pill__circle { background-color: var(--color-accent); }
+.pill:active .pill__arrow { rotate: 0deg; }
 @media (prefers-reduced-motion: reduce) {
   .pill__arrow { transition: none; }
-  .pill:hover .pill__arrow, .pill:focus-visible .pill__arrow { rotate: none; }
+  .pill:hover .pill__arrow, .pill:focus-visible .pill__arrow, .pill:active .pill__arrow { rotate: none; }
 }
 
 /* ---------- Clases tipográficas del nav y el footer (variables en tokens.css) ---------- */
@@ -196,6 +198,8 @@ html.js .nav__enter:not([data-entered]) { opacity: 0.001; transform: translateY(
 }
 .footer a { color: var(--color-on-ink); text-decoration: none; transition: color var(--dur-footer-link) var(--ease-material); }
 .footer a:hover { color: var(--color-line); }
+/* Las redes no cambian de color en hover (la referencia no lo tiene); el foco por teclado sigue visible. */
+.footer__social a:hover { color: #fff; }
 .footer__top { display: flex; flex-direction: column; gap: 64px; }
 .footer__lead { display: flex; flex-direction: column; gap: 32px; max-width: 467px; }
 .footer__headline { margin: 0; }
@@ -230,6 +234,7 @@ html.js .nav__enter:not([data-entered]) { opacity: 0.001; transform: translateY(
   transition: background-color var(--dur-submit) var(--ease-framer);
 }
 .newsletter__submit:hover:not(:disabled), .newsletter__submit:focus-visible { background-color: var(--color-accent-press); }
+.newsletter__submit:active:not(:disabled) { background-color: var(--color-accent); }
 .newsletter__submit:disabled { cursor: progress; opacity: 0.8; }
 .newsletter__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .newsletter__status { min-height: 1.1em; margin: 0; color: var(--color-muted-on-ink); }
@@ -266,4 +271,11 @@ html.js .nav__enter:not([data-entered]) { opacity: 0.001; transform: translateY(
 }
 @media (prefers-reduced-motion: reduce) {
   .nav, .mobile-menu { transition: none; }
+}
+
+/* ---------- Transición entre páginas (View Transitions de React Router) ----------
+   Fundido de la página completa de 800 ms lineal, como la referencia. Sin la API, el cambio es inmediato.
+   Con `gentle` se mantiene: es un fundido de opacidad, sin desplazamientos. */
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 0.8s; animation-timing-function: linear;
 }

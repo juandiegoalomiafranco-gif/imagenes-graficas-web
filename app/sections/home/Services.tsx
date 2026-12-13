@@ -1,10 +1,12 @@
 import { animate, inView } from "motion/react";
 import { useEffect, useRef } from "react";
+import { Link } from "react-router";
 import { Eyebrow } from "../../components/ui/Eyebrow";
 import { Icon, type IconName } from "../../components/ui/Icon";
 import { GridRails } from "../../components/layout/GridRails";
 import { servicios } from "../../content/home";
 import type { Linea, LineaSlug, Lit } from "../../content/types";
+import { allowsTransformMotion, getMotionPolicy } from "../../motion/policy";
 import { Reveal } from "../../motion/primitives";
 import { SPRING } from "../../motion/tokens";
 import "./services.css";
@@ -39,7 +41,7 @@ function ServiceIcon({ name }: { name: IconName }) {
     const setup = () => {
       cleanup?.();
       cleanup = undefined;
-      if (!phone.matches || reduce.matches) {
+      if (!phone.matches || !allowsTransformMotion(getMotionPolicy())) {
         el.style.removeProperty("opacity");
         el.style.removeProperty("transform");
         el.setAttribute("data-in", "");
@@ -142,9 +144,10 @@ export function Services({ items, etiqueta = servicios.etiqueta, titulo = servic
         <ul className="svc__grid">
           {lineas.map((l) => (
             <li key={l.slug}>
-              <a
+              <Link
                 className="svc__item"
-                href={`/soluciones/${l.slug}`}
+                to={`/soluciones/${l.slug}`}
+                viewTransition
                 data-service={l.slug}
               >
                 <ServiceIcon name={ICONO[l.slug]} />
@@ -152,7 +155,7 @@ export function Services({ items, etiqueta = servicios.etiqueta, titulo = servic
                   <h3 className="svc__name t-h4">{l.nombre.text}</h3>
                   <p className="svc__claim t-body">{l.claim.text}</p>
                 </div>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

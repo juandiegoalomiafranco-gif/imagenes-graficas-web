@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 
 type Props = {
   children: ReactNode;
@@ -25,6 +26,14 @@ export function PillButton({ children, href, arrow = false, className = "", type
     </>
   );
   const cls = `pill ${className}`.trim();
+  // Rutas internas: navegación del cliente con View Transition (fundido de página completa, A39b).
+  if (href && href.startsWith("/") && !href.startsWith("//")) {
+    return (
+      <Link className={cls} to={href} viewTransition data-pill>
+        {inner}
+      </Link>
+    );
+  }
   return href ? (
     <a className={cls} href={href} data-pill>
       {inner}

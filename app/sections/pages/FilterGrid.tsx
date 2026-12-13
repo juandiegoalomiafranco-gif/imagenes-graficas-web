@@ -108,7 +108,7 @@ export function FilterGrid({ tabs, items, pageSize = 9, allId = FILTER_ALL, empt
                 <div className="fcard__top">
                   <h3 className="fcard__title t-h4">
                     {item.href ? (
-                      <Link to={item.href} className="fcard__action">
+                      <Link to={item.href} viewTransition className="fcard__action">
                         {item.title}
                       </Link>
                     ) : onSelect ? (

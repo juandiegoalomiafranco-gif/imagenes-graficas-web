@@ -1,4 +1,5 @@
 import { animate, motion, useMotionValue } from "motion/react";
+import { Link } from "react-router";
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { GridRails } from "../../components/layout/GridRails";
 import { Eyebrow } from "../../components/ui/Eyebrow";
@@ -7,6 +8,7 @@ import { casos } from "../../content/home";
 import { lineas } from "../../content/lineas";
 import { microcopy } from "../../content/microcopy";
 import type { Lit } from "../../content/types";
+import { allowsTransformMotion, getMotionPolicy } from "../../motion/policy";
 import { Reveal } from "../../motion/primitives";
 import "./carousel.css";
 
@@ -50,7 +52,7 @@ export function casosToCards(fuente: typeof casos = casos): CarouselCard[] {
 
 /** A29: spring de la pista (k240 c28, estimación). */
 const SLIDE = { type: "spring", stiffness: 240, damping: 28 } as const;
-const reducido = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reducido = () => !allowsTransformMotion(getMotionPolicy());
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 
 const Flecha = () => (
@@ -100,9 +102,11 @@ export function CaseCarousel({ cards, href = "/casos-de-exito" }: Props) {
     return () => ro.disconnect();
   }, [cards.length, x]);
 
+  /** `wrap`: las flechas y el teclado dan la vuelta (prev en el inicio → último; next en el final → primero). */
   const goTo = useCallback(
-    (i: number) => {
-      const t = clamp(i, 0, maxIndex);
+    (i: number, wrap = false) => {
+      const n = maxIndex + 1;
+      const t = wrap ? ((i % n) + n) % n : clamp(i, 0, maxIndex);
       indexRef.current = t;
       setIndex(t);
       animate(x, -t * step, reducido() ? { duration: 0 } : SLIDE);
@@ -115,7 +119,7 @@ export function CaseCarousel({ cards, href = "/casos-de-exito" }: Props) {
     const k = e.key;
     if (k !== "ArrowLeft" && k !== "ArrowRight" && k !== "Home" && k !== "End") return;
     e.preventDefault();
-    goTo(k === "ArrowLeft" ? indexRef.current - 1 : k === "ArrowRight" ? indexRef.current + 1 : k === "Home" ? 0 : maxIndex);
+    goTo(k === "ArrowLeft" ? indexRef.current - 1 : k === "ArrowRight" ? indexRef.current + 1 : k === "Home" ? 0 : maxIndex, k === "ArrowLeft" || k === "ArrowRight");
   };
 
   // Una tarjeta que recibe foco (Tab) debe quedar a la vista.
@@ -156,8 +160,7 @@ export function CaseCarousel({ cards, href = "/casos-de-exito" }: Props) {
             data-dir="prev"
             data-carousel-prev
             aria-label={c.anterior}
-            aria-disabled={index === 0}
-            onClick={() => goTo(index - 1)}
+            onClick={() => goTo(index - 1, true)}
           >
             <Flecha />
           </button>
@@ -167,8 +170,7 @@ export function CaseCarousel({ cards, href = "/casos-de-exito" }: Props) {
             data-dir="next"
             data-carousel-next
             aria-label={c.siguiente}
-            aria-disabled={index >= maxIndex}
-            onClick={() => goTo(index + 1)}
+            onClick={() => goTo(index + 1, true)}
           >
             <Flecha />
           </button>
@@ -180,7 +182,7 @@ export function CaseCarousel({ cards, href = "/casos-de-exito" }: Props) {
               style={{ x }}
               drag="x"
               dragConstraints={{ left: -maxIndex * step, right: 0 }}
-              dragElastic={0.1}
+              dragElastic={0.3}
               dragMomentum={false}
               onPointerDownCapture={() => {
                 dragged.current = false;
@@ -241,9 +243,9 @@ export function CaseCarousel({ cards, href = "/casos-de-exito" }: Props) {
                     data-card
                   >
                     {card.href ? (
-                      <a className="cc__card" href={card.href} draggable={false}>
+                      <Link className="cc__card" to={card.href} viewTransition draggable={false}>
                         {cuerpo}
-                      </a>
+                      </Link>
                     ) : (
                       <div className="cc__card">{cuerpo}</div>
                     )}

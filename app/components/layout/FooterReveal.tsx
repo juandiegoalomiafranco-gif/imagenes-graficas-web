@@ -10,6 +10,7 @@ import {
   visitaTambien, whatsapp,
 } from "../../content/site";
 import { useLenis } from "../../motion/LenisProvider";
+import { allowsTransformMotion, getMotionPolicy } from "../../motion/policy";
 
 const WIDE = "(min-width: 45rem)"; // ≥720: footer fijo
 
@@ -132,7 +133,7 @@ export function FooterReveal() {
   const { scrollY } = useScroll();
   const y = useMotionValue(0);
   const compute = (v: number) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 0;
+    if (!allowsTransformMotion(getMotionPolicy())) return 0;
     const [a, b] = rangoRef.current;
     return 125 * (1 - Math.min(1, Math.max(0, (v - a) / (b - a))));
   };
@@ -188,10 +189,10 @@ export function FooterReveal() {
             </div>
             <div className="footer__cols">
               <Columna titulo={f.empresa}>
-                <li><Link to="/nosotros">{microcopy.nav.nosotros}</Link></li>
-                <li><Link to="/soluciones">{microcopy.nav.soluciones}</Link></li>
-                <li><Link to="/casos-de-exito">{microcopy.nav.casos}</Link></li>
-                <li><Link to="/blog">{microcopy.nav.blog}</Link></li>
+                <li><Link to="/nosotros" viewTransition>{microcopy.nav.nosotros}</Link></li>
+                <li><Link to="/soluciones" viewTransition>{microcopy.nav.soluciones}</Link></li>
+                <li><Link to="/casos-de-exito" viewTransition>{microcopy.nav.casos}</Link></li>
+                <li><Link to="/blog" viewTransition>{microcopy.nav.blog}</Link></li>
                 <li><a href={intranet.href}>{intranet.etiqueta.text}</a></li>
               </Columna>
               <Columna titulo={f.legales}>

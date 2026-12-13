@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { microcopy } from "../../content/microcopy";
 import { useLenis } from "../../motion/LenisProvider";
+import { getMotionPolicy, allowsTransformMotion } from "../../motion/policy";
 import { PillButton } from "../ui/PillButton";
 
 const LINKS = [
@@ -27,7 +28,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       el.hidden = true;
       return;
     }
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = !allowsTransformMotion(getMotionPolicy());
     const button = document.querySelector<HTMLElement>("[data-menu-button]");
     if (open) {
       el.hidden = false;
@@ -106,7 +107,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
         <ul className="mobile-menu__list">
           {LINKS.map((l) => (
             <li key={l.href} className="mobile-menu__row" data-menu-row>
-              <Link className="mobile-menu__link t-menu" to={l.href} onClick={onClose}>
+              <Link className="mobile-menu__link t-menu" to={l.href} viewTransition onClick={onClose}>
                 {l.label}
               </Link>
             </li>

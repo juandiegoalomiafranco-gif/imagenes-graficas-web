@@ -106,6 +106,40 @@ test.describe("S09 carrusel", () => {
     await expect.poll(async () => Math.abs(await xDe(page)) <= 2, { timeout: 4000 }).toBe(true);
   });
 
+  test("las flechas dan la vuelta y nunca se deshabilitan; cursor default en tarjetas y grab en la pista", async ({ page }) => {
+    await listo(page);
+    await verCarrusel(page);
+    const paso = await pasoDe(page);
+    const prev = page.locator("[data-carousel-prev]");
+    const next = page.locator("[data-carousel-next]");
+    await expect(prev).not.toHaveAttribute("aria-disabled", /.*/);
+    expect(await prev.evaluate((n) => getComputedStyle(n).opacity)).toBe("1");
+    const max = (await page.locator("[data-carousel-dot]").count()) - 1;
+    await prev.click(); // en el inicio → último
+    await expect.poll(async () => Math.abs((await xDe(page)) + max * paso) <= 2, { timeout: 4000 }).toBe(true);
+    await next.click(); // en el final → primero
+    await expect.poll(async () => Math.abs(await xDe(page)) <= 2, { timeout: 4000 }).toBe(true);
+    expect(await page.locator("[data-card] .cc__card").first().evaluate((n) => getComputedStyle(n).cursor)).toBe("default");
+    expect(await page.locator("[data-carousel-track]").evaluate((n) => getComputedStyle(n).cursor)).toBe("grab");
+  });
+
+  test("hover de tarjeta: el título sube 116 px y los datos bajan 161 px, solo en Y (A30)", async ({ page }) => {
+    await listo(page);
+    await verCarrusel(page);
+    const tarjeta = page.locator("[data-card]").first();
+    const dy = (sel: string) =>
+      tarjeta.locator(sel).evaluate((n) => {
+        const t = getComputedStyle(n).translate;
+        const [x = "0", y = "0"] = t === "none" ? [] : t.split(" ");
+        return [parseFloat(x), parseFloat(y)];
+      });
+    await tarjeta.hover();
+    await expect.poll(async () => Math.round((await dy(".cc__title-card"))[1]), { timeout: 4000 }).toBe(-116);
+    await expect.poll(async () => Math.round((await dy(".cc__meta"))[1]), { timeout: 4000 }).toBe(161);
+    expect((await dy(".cc__meta"))[0]).toBe(0);
+    expect((await dy(".cc__title-card"))[0]).toBe(0);
+  });
+
   test("sin autoplay: la pista no se mueve sola", async ({ page }) => {
     await listo(page);
     await verCarrusel(page);
@@ -227,8 +261,9 @@ test.describe("movimiento reducido", () => {
     const n = await cards.count();
     for (let i = 0; i < n; i++) {
       const c = cards.nth(i);
-      expect(await c.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
-      expect(await c.evaluate((e) => e.getAnimations().length)).toBe(0);
+      // gentle conserva el fundido de opacidad de entrada (A28): termina en 1 sin desplazamiento.
+      await expect.poll(() => c.evaluate((e) => getComputedStyle(e).opacity), { timeout: 3000 }).toBe("1");
+      expect(await c.evaluate((e) => getComputedStyle(e).transform)).toBe("none");
     }
     for (let i = 0; i < 8; i++) {
       const ic = page.locator("[data-svc-icon]").nth(i);

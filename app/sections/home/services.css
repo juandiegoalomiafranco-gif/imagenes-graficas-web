@@ -39,7 +39,7 @@
 .svc__text { display: grid; gap: 10px; align-content: start; }
 .svc__name { margin: 0; color: var(--fg); }
 .svc__claim { margin: 0; color: var(--fg-muted); }
-.svc__item:hover .svc__name, .svc__item:focus-visible .svc__name { text-decoration: underline; text-underline-offset: 6px; }
+.svc__item:focus-visible .svc__name { text-decoration: underline; text-underline-offset: 6px; }
 .svc__icon { display: block; flex: none; width: 79px; height: 79px; }
 .svc__icon > svg { display: block; width: 79px; height: 79px; }
 

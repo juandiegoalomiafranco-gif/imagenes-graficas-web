@@ -11,14 +11,16 @@ const COUNT = { duration: 1.5, delay: 0.05 } as const;
 /** A25 (estimación): spring k650 c43 del contenedor de cada cifra. */
 const BOX_SPRING = { type: "spring", stiffness: 650, damping: 43 } as const;
 
-/** AspektaVF no trae «²»: se pinta como «m» + <sup>2</sup> (clase .sup2). */
+/** AspektaVF no trae «²»: se pinta como «m» + <sup> con «2» dibujado por CSS; el «²» real queda oculto para conservar el texto. */
 function renderSuffix(suffix: string) {
   const i = suffix.indexOf("²");
   if (i < 0) return suffix;
   return (
     <>
       {suffix.slice(0, i)}
-      <sup className="sup2">2</sup>
+      <sup className="sup2" data-sup="2">
+        <span className="sup2__g">²</span>
+      </sup>
       {suffix.slice(i + 1)}
     </>
   );

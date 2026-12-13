@@ -32,6 +32,6 @@ test("«m²» se pinta como m + superíndice", async ({ page }) => {
   await page.goto("/");
   const sup = page.locator(".stat__suffix sup.sup2");
   await expect(sup).toHaveCount(1);
-  await expect(sup).toHaveText("2");
+  expect(await sup.evaluate((e) => getComputedStyle(e, "::before").content)).toBe('"2"');
   await expect(page.locator(".stat__sr", { hasText: "m²" })).toHaveCount(1);
 });

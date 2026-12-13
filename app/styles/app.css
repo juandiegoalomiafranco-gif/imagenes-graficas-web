@@ -26,6 +26,8 @@
   .vc__body, .svc__claim, .fcard__desc, .s06-step__body, .stat__label { text-wrap: balance; }
   /* «²» sin glifo en AspektaVF: superíndice tipográfico imitado. */
   .sup2 { font-size: 0.58em; line-height: 0; position: relative; top: -0.62em; vertical-align: baseline; letter-spacing: 0; }
+  .sup2::before { content: attr(data-sup); }
+  .sup2__g { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .t-h1, .t-h2, .t-h3, .t-h4, .t-body, .t-eyebrow, .t-label, .t-stat {
     font-family: var(--font-sans);
     font-weight: 400;

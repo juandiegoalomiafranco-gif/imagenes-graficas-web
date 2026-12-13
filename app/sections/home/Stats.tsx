@@ -11,6 +11,19 @@ const COUNT = { duration: 1.5, delay: 0.05 } as const;
 /** A25 (estimación): spring k650 c43 del contenedor de cada cifra. */
 const BOX_SPRING = { type: "spring", stiffness: 650, damping: 43 } as const;
 
+/** AspektaVF no trae «²»: se pinta como «m» + <sup>2</sup> (clase .sup2). */
+function renderSuffix(suffix: string) {
+  const i = suffix.indexOf("²");
+  if (i < 0) return suffix;
+  return (
+    <>
+      {suffix.slice(0, i)}
+      <sup className="sup2">2</sup>
+      {suffix.slice(i + 1)}
+    </>
+  );
+}
+
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Formato es-CO: punto de miles. (`Intl` con es-CO no agrupa los números de 4 cifras.) */
@@ -59,7 +72,7 @@ function Counter({ item }: { item: Cifra }) {
       <span className="t-stat stat__figure" data-counter aria-hidden="true">
         {item.prefix}
         <span ref={num} data-counter-num>{formatMiles(value)}</span>
-        {item.suffix && <span className="stat__suffix">{item.suffix}</span>}
+        {item.suffix && <span className="stat__suffix">{renderSuffix(item.suffix)}</span>}
       </span>
       <span className="stat__sr">{final}</span>
     </>

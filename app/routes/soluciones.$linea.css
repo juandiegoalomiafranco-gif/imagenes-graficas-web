@@ -1,9 +1,9 @@
 /* /soluciones/:linea: bloques propios sobre los patrones compartidos. */
 .lin-block { position: relative; background: var(--color-paper); color: var(--fg); padding-top: var(--spacing-section); }
-.lin-block > h2 { margin: 0; padding: 0 var(--spacing-inset) 32px; text-wrap: balance; }
+.lin-block > h2 { margin: 0; padding: 0 var(--spacing-inset) 32px; }
 
 .lin-how { position: relative; background: var(--color-ink-bg); color: var(--fg); padding: var(--spacing-section-lg) var(--spacing-inset); }
-.lin-how > h2 { margin: 0 0 48px; color: var(--fg); text-wrap: balance; }
+.lin-how > h2 { margin: 0 0 48px; color: var(--fg); }
 .lin-how__grid { margin: 0; padding: 0; list-style: none; display: grid; gap: 40px; grid-template-columns: 1fr; }
 @media (width >= 45rem) { .lin-how__grid { grid-template-columns: repeat(2, 1fr); gap: 48px 42px; } }
 @media (width >= 75rem) { .lin-how__grid { grid-template-columns: repeat(3, 1fr); gap: 64px; } }

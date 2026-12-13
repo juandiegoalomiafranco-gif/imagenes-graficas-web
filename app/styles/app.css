@@ -22,6 +22,10 @@
 /* Clases tipográficas. Los valores por breakpoint (≥720 y ≥1200) viven en las
    variables --text-* de tokens.css, que se sobrescriben con @media. */
 @layer components {
+  /* Párrafos de tarjetas: la referencia los reparte con text-wrap: balance. */
+  .vc__body, .svc__claim, .fcard__desc, .s06-step__body, .stat__label { text-wrap: balance; }
+  /* «²» sin glifo en AspektaVF: superíndice tipográfico imitado. */
+  .sup2 { font-size: 0.58em; line-height: 0; position: relative; top: -0.62em; vertical-align: baseline; letter-spacing: 0; }
   .t-h1, .t-h2, .t-h3, .t-h4, .t-body, .t-eyebrow, .t-label, .t-stat {
     font-family: var(--font-sans);
     font-weight: 400;

@@ -243,6 +243,9 @@
     -webkit-font-smoothing: antialiased;
   }
   b, strong, h1, h2, h3, h4, h5, h6, th { font-weight: 400; }
+  h1, h2, h3, h4, h5 { text-wrap: balance; }
+  h3, h4 { overflow-wrap: break-word; }
+  address, footer address, footer address * { overflow-wrap: break-word; }
   ::placeholder { color: var(--color-placeholder); opacity: 1; }
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--ring); outline-offset: 2px;

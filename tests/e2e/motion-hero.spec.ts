@@ -122,7 +122,9 @@ test.describe("S02 declaración", () => {
 });
 
 test.describe("movimiento reducido", () => {
-  test("la palabra no cambia en 6 s y todas las letras de S02 están a 1", async ({ browser }) => {
+  // D13 «término medio»: la palabra no rota (sería desplazamiento) y el CTA entra solo con fundido;
+  // S02 conserva su fundido letra a letra (solo opacidad) y termina con todas las letras a 1.
+  test("la palabra no cambia en 6 s, el CTA no se desplaza y S02 termina con todas las letras a 1", async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: "reduce", baseURL: test.info().project.use.baseURL, viewport: test.info().project.use.viewport });
     const page = await ctx.newPage();
     await page.goto(RUTA);
@@ -131,10 +133,15 @@ test.describe("movimiento reducido", () => {
     const antes = await palabra(page);
     await page.waitForTimeout(6000);
     expect(await palabra(page)).toBe(antes);
+    await expect(page.locator(".hero__cta")).toHaveCSS("opacity", "1");
+    await expect(page.locator(".hero__cta")).toHaveCSS("transform", "none");
+    // Recorre S02 completa: el fundido por letra llega al final de su rango.
+    const total = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y <= total; y += 300) await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(1500);
     const ops = await page.locator("[data-letter]").evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
     expect(ops).toHaveLength(31);
     for (const o of ops) expect(o).toBe("1");
-    await expect(page.locator(".hero__cta")).toHaveCSS("opacity", "1");
     await ctx.close();
   });
 });

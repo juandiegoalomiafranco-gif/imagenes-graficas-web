@@ -1,0 +1,109 @@
+/* P10 formulario y P11 tarjetas de contacto (Task 11). Solo tokens de tokens.css. */
+
+.contact { position: relative; background: var(--color-paper); color: var(--fg); }
+.contact__inner {
+  position: relative;
+  padding: 128px calc(var(--spacing-gutter) + var(--spacing-inset)) var(--spacing-section);
+  display: grid; gap: 48px; grid-template-columns: minmax(0, 1fr);
+}
+.contact__head { display: grid; gap: 24px; align-content: start; }
+.contact__title { margin: 0; font-weight: 400; }
+.contact__lead { margin: 0; color: var(--fg-muted); max-width: 40ch; }
+
+@media (width >= 45rem) {
+  .contact__inner { padding-top: 200px; padding-bottom: var(--spacing-section); }
+}
+@media (width >= 75rem) {
+  .contact__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 636px); column-gap: 64px; }
+  .contact__title { max-width: 568px; }
+}
+
+/* ---------- Formulario ---------- */
+.cform { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 636px; }
+.cform__row { grid-column: 1 / -1; }
+.cform__half { grid-column: span 1; }
+.cform__note { margin: 0; color: var(--fg-muted); }
+
+.field { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.field__label {
+  font-family: var(--font-sans); font-weight: 400; color: var(--fg);
+  font-size: var(--text-field-label); line-height: var(--text-field-label--line-height);
+  letter-spacing: var(--text-field-label--letter-spacing);
+}
+.field__req { color: var(--fg); }
+.field__control {
+  width: 100%; min-height: 40px; padding: 12px 0; margin: 0; border: 0; border-radius: 0;
+  border-bottom: 1px solid var(--color-field-line); background: transparent; color: var(--fg);
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: var(--text-input); line-height: var(--text-input--line-height); letter-spacing: var(--text-input--letter-spacing);
+  appearance: none;
+}
+.field__control:focus { outline: none; border-bottom-color: var(--fg); box-shadow: 0 1px 0 0 var(--fg); }
+.field__control:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.field__control[aria-invalid="true"] { border-bottom-color: var(--color-danger); box-shadow: 0 1px 0 0 var(--color-danger); }
+textarea.field__control { min-height: 100px; resize: vertical; }
+select.field__control {
+  padding-right: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23534f4d' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 4px center;
+}
+.field__help { margin: 0; color: var(--fg-muted); font-size: var(--text-small); line-height: 1.3; }
+.field__error { margin: 0; color: var(--color-danger); font-size: var(--text-small); line-height: 1.3; }
+.field__error::before { content: "■ "; font-size: 0.7em; }
+
+.consent { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; }
+.consent__box { width: 24px; height: 24px; margin: 0; accent-color: var(--color-ink); }
+.consent__box:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.consent__text { font-size: var(--text-field-label); line-height: 1.3; }
+.consent__text a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Campo trampa: fuera de la pantalla, no accesible. */
+.cform__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.cform__actions { grid-column: 1 / -1; display: flex; }
+.cform__actions .pill { width: 100%; }
+.cform__actions .pill__label { width: 100%; }
+
+.cstatus { grid-column: 1 / -1; }
+.cstatus:empty { display: none; }
+.cstatus__panel { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--color-field-line); }
+.cstatus__panel[data-tone="error"] { border-color: var(--color-danger); }
+.cstatus__title { margin: 0; font-weight: 400; font-size: var(--text-h5); line-height: var(--text-h5--line-height); letter-spacing: var(--text-h5--letter-spacing); }
+.cstatus__text { margin: 0; color: var(--fg-muted); }
+.cstatus__summary { margin: 0; color: var(--color-danger); }
+.cstatus__actions { display: flex; flex-wrap: wrap; gap: 16px; }
+.cstatus__link { text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; color: var(--fg); font: inherit; cursor: pointer; }
+.cstatus__link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+@media (width < 45rem) {
+  .cform__half { grid-column: span 1; }
+  .field__label { font-size: 15px; }
+}
+
+/* ---------- P11 tarjetas ---------- */
+.ccards { position: relative; background: var(--color-paper); color: var(--fg); }
+.ccards__list {
+  list-style: none; margin: 0 calc(var(--spacing-gutter) + var(--spacing-inset)); padding: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+}
+.ccard { display: grid; gap: 16px; align-content: start; padding: 32px 16px; border-bottom: 1px solid var(--rule); min-width: 0; }
+.ccard__title { margin: 0; font-weight: 400; font-size: var(--text-h5); line-height: var(--text-h5--line-height); letter-spacing: var(--text-h5--letter-spacing); color: var(--fg); }
+.ccard__body { display: grid; gap: 8px; margin: 0; color: var(--fg-muted); font-size: 16px; line-height: 1.3; }
+.ccard__row { display: grid; gap: 2px; margin: 0; }
+.ccard__key { color: var(--fg-muted); font-size: var(--text-small); text-transform: uppercase; letter-spacing: 0.02em; }
+.ccard__val { margin: 0; overflow-wrap: anywhere; }
+.ccard a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.ccard a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.ccard__go { margin-top: 4px; }
+
+@media (width >= 45rem) {
+  .ccards__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ccard:nth-child(odd) { border-right: 1px solid var(--rule); }
+}
+@media (width >= 75rem) {
+  .ccards__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ccard { border-right: 1px solid var(--rule); }
+  .ccard:last-child { border-right: 0; }
+}
+.cform[hidden] { display: none; }

@@ -1,20 +1,20 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Imágenes Gráficas BIC S.A.S. — sitio web
 
-# Run and deploy your AI Studio app
+Sitio de Imágenes Gráficas BIC S.A.S. construido con React Router 7 (modo SPA con prerender),
+Tailwind CSS 4, motion y lenis. Tipografía Aspekta autoalojada.
 
-This contains everything you need to run your app locally.
+## Scripts
 
-View your app in AI Studio: https://ai.studio/apps/20925c3d-b4b5-4b4b-b066-82cc7547368a
+- `npm run dev`: servidor de desarrollo en http://localhost:5173
+- `npm run build`: compila y prerenderiza en `build/client`
+- `npm run preview`: sirve la compilación
+- `npm run typecheck`: genera tipos de rutas y revisa TypeScript
+- `npm test`: pruebas unitarias (vitest, en `tests/unit`)
+- `npm run test:e2e`: pruebas de extremo a extremo (Playwright, en `tests/e2e`)
 
-## Run Locally
+## Configuración
 
-**Prerequisites:**  Node.js
+Copia `.env.example` a `.env` y completa `MAIL_API_KEY` y `MAIL_TO` (solo servidor).
+Despliegue en Vercel (`vercel.json`): salida `build/client`, redirecciones 301 desde las URLs de WordPress.
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Documentación de diseño en `docs/clon/`.

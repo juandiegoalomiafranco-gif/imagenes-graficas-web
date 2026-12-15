@@ -1,0 +1,29 @@
+/* P04 · Banda degradada (sistema-diseno § 5.3). --p lo escribe GradientBand.tsx; sin JS vale 0 (estado oscuro). */
+.gband {
+  --p: 0;
+  position: relative; overflow: hidden; height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 98px var(--spacing-inset);
+  background-color: color-mix(in srgb, var(--color-ink-bg), var(--color-paper) calc(var(--p) * 100%));
+}
+/* Resplandor: nace en la base y sube; se desvanece en la segunda mitad. */
+.gband__glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(
+    ellipse 75% 45% at 50% 100%,
+    var(--color-mark) 0%,
+    color-mix(in srgb, var(--color-mark) 35%, var(--color-white)) 38%,
+    transparent 78%
+  );
+  opacity: calc(1 - max(0, (var(--p) - 0.5) * 2));
+  transform: translateY(calc(var(--p) * -40%));
+}
+@media (prefers-reduced-motion: reduce) { .gband__glow { transform: none; } }
+.gband__content {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 32px;
+  max-width: 760px; text-align: center;
+  /* El titular pasa de claro a oscuro en p 0,4 → 0,5, antes de que el amarillo llegue detrás del texto. */
+  --gband-fg: color-mix(in srgb, var(--color-on-ink), var(--color-ink) calc(clamp(0, (var(--p) - 0.4) * 10, 1) * 100%));
+  --gband-fg-muted: color-mix(in srgb, var(--color-muted-on-ink), var(--color-muted) calc(clamp(0, (var(--p) - 0.4) * 10, 1) * 100%));
+}
+.gband__title { margin: 0; color: var(--gband-fg); }
+.gband__body { margin: 0; max-width: 560px; color: var(--gband-fg-muted); }

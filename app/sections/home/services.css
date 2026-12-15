@@ -1,0 +1,56 @@
+/* S08 Servicios (A27). Superficie oscura con resplandor solo en desktop. */
+.svc {
+  position: relative; overflow: clip; z-index: 0;
+  background: var(--color-ink-bg); color: var(--fg);
+  padding: var(--spacing-section-lg) 0;
+}
+.svc__inner { position: relative; display: grid; gap: 98px; }
+@media (width >= 45rem) { .svc__inner { gap: 64px; } }
+@media (width >= 75rem) { .svc__inner { gap: 98px; } }
+
+/* Resplandor: caja de 1654×931 arriba a la derecha, desplazada −610px (sistema-diseno § 5.3). */
+.svc__glow { display: none; }
+@media (width >= 75rem) {
+  .svc__glow {
+    --glow: rgb(200 62 7 / 0.9);
+    display: block; position: absolute; top: -610px; right: -400px; width: 1654px; height: 931px;
+    pointer-events: none; background: radial-gradient(closest-side, var(--glow), transparent);
+    mix-blend-mode: difference; transform: rotate(180deg);
+  }
+  [data-palette="b"] .svc__glow { --glow: rgb(255 214 2 / 0.6); }
+}
+
+.svc__head { position: relative; display: grid; gap: 32px; padding-inline: var(--spacing-inset); }
+.svc__head-text { display: grid; gap: 32px; align-content: start; }
+@media (width >= 75rem) {
+  .svc__head { grid-template-columns: 1fr 1fr; }
+  .svc__head-text { padding-right: var(--spacing-col); }
+}
+.svc__title { margin: 0; color: var(--fg); }
+
+.svc__grid {
+  position: relative; display: grid; grid-template-columns: 1fr; gap: 48px;
+  margin: 0; padding: 0 var(--spacing-inset); list-style: none;
+}
+@media (width >= 45rem) { .svc__grid { grid-template-columns: repeat(2, 1fr); gap: 64px 42px; } }
+@media (width >= 75rem) { .svc__grid { grid-template-columns: repeat(4, 1fr); gap: 64px; } }
+
+.svc__item { display: flex; flex-direction: column; gap: 42px; color: inherit; text-decoration: none; }
+.svc__text { display: grid; gap: 10px; align-content: start; }
+.svc__name { margin: 0; color: var(--fg); }
+.svc__claim { margin: 0; color: var(--fg-muted); }
+.svc__item:focus-visible .svc__name { text-decoration: underline; text-underline-offset: 6px; }
+.svc__icon { display: block; flex: none; width: 79px; height: 79px; }
+.svc__icon > svg { display: block; width: 79px; height: 79px; }
+
+@media (width < 45rem) {
+  .svc__item { flex-direction: row; align-items: flex-start; }
+  .svc__icon, .svc__icon > svg { width: 65px; height: 65px; }
+  /* A27: el icono entra con opacity/y/scale; solo con la clase `js` (el HTML del servidor es visible). */
+  html.js .svc__icon:not([data-in]) { opacity: 0; transform: translateY(69px) scale(0.9); }
+  /* Sección sticky; `top` lo fija Services.tsx para que el contenido alto se pueda leer entero. */
+  html.js .svc[data-stick] { position: sticky; top: var(--stick-top, 0px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .svc__icon:not([data-in]) { opacity: 1; transform: none; }
+}

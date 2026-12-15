@@ -12,6 +12,8 @@
 @media (width >= 75rem) {
   .about__head { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 0; }
   .about__text { grid-column: 3 / span 2; padding: 0 16px 0 var(--spacing-col); gap: 32px; }
+  /* La etiqueta se alinea con el top del titular, como en la referencia (diferencia medida 0 px). */
+  .about__head > .eyebrow { align-self: start; }
 }
 
 /* ---------- Estado inicial de A19 (solo con JS; ver StepTitle) ---------- */

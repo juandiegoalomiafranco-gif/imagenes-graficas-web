@@ -60,7 +60,7 @@ export default function Home() {
       <Statement text={declaracion} />
       <ValueCards items={valoresItems} label="Valores" />
       <LogoMarquee title={clientes.titulo} items={clientesItems} />
-      <AboutProcess label={nosotros.etiqueta} header={nosotros.titulo} body={nosotros.texto} steps={pasos} />
+      <AboutProcess label={nosotros.etiqueta} header={nosotros.titulo} lead={nosotros.textoInicio} body={nosotros.texto} steps={pasos} />
       <Stats
         etiqueta={microcopy.secciones.cifras}
         titulo={cifras.titulo}

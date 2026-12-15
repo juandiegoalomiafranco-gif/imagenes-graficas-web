@@ -19,7 +19,7 @@ export type ProcessStep = {
   tab?: string;
 };
 
-type Props = { label: Lit; header: Lit; body: Lit; steps: ProcessStep[] };
+type Props = { label: Lit; header: Lit; lead?: Lit; body: Lit; steps: ProcessStep[] };
 
 /*
  * Disco propio (spec §6, S06: "los iconos de los discos son propios"): un cilindro de línea
@@ -117,7 +117,7 @@ function Disc({ index, y, active, moves, icon }: { index: number; y: MotionValue
   );
 }
 
-export function AboutProcess({ label, header, body, steps }: Props) {
+export function AboutProcess({ label, header, lead, body, steps }: Props) {
   const policy = useMotionPolicy();
   const moves = allowsTransformMotion(policy);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -217,7 +217,7 @@ export function AboutProcess({ label, header, body, steps }: Props) {
             {header.text}
           </Reveal>
           <Reveal kind="fade" as="div">
-            <p className="about__lead t-body">{body.text}</p>
+            <p className="about__lead t-body">{lead ? `${lead.text} ${body.text}` : body.text}</p>
           </Reveal>
         </div>
       </div>

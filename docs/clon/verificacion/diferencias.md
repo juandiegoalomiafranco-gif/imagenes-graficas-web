@@ -35,5 +35,9 @@ rueda y trackpad por CDP). Informes completos, JSON y vídeos lado a lado en el 
 
 \* Alta si el Mac del usuario tiene activado «Reducir movimiento».
 
-Diferencias intencionales que se mantienen: destello de S02 con subrayado (el amarillo sobre fondo claro
-no se lee), paleta de marca IG y anillo de foco propio (accesibilidad).
+Diferencias intencionales que se mantienen: paleta de marca IG y anillo de foco propio (accesibilidad).
+
+Ronda 3 (decisión del usuario): el destello de S02 vuelve a ser color de letra, como en la referencia,
+con el amarillo de marca en lugar del naranja. En S05 el titular se acorta a «Somos la compañía de
+comunicación gráfica» (misma escala h2 y 2 líneas, como la referencia); el resto de la frase, literal,
+abre el párrafo.

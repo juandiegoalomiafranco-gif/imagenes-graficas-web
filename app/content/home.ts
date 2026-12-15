@@ -58,8 +58,10 @@ export const clientes: { titulo: Lit; items: Cliente[] } = {
 /** S05. */
 export const nosotros = {
   etiqueta: lit("Nosotros", "aud:304"),
-  titulo: lit(
-    "Somos la compañía de comunicación gráfica que soluciona de manera integral todas las necesidades para promocionar una marca, campaña o cualquier idea.",
+  /** Titular corto a escala h2 (proporción de la referencia); la frase sigue literal en `textoInicio`. */
+  titulo: lit("Somos la compañía de comunicación gráfica", "aud:306"),
+  textoInicio: lit(
+    "que soluciona de manera integral todas las necesidades para promocionar una marca, campaña o cualquier idea.",
     "aud:306",
   ),
   texto: lit(

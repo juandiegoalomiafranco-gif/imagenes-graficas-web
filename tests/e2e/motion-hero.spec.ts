@@ -101,18 +101,12 @@ test.describe("S02 declaración", () => {
       p.remove();
       return c;
     });
-    // Paleta B: marcador (box-shadow) en lugar de color (sistema-diseno § 5.6); paleta A: color = acento.
+    // El destello pinta la letra con el acento (amarillo en paleta B), como el naranja de la referencia.
     await expect(letra).toHaveClass(/is-flash/);
-    const flash = await letra.evaluate((n) => {
-      const c = getComputedStyle(n);
-      return { color: c.color, sombra: c.boxShadow };
-    });
-    const paletaB = await page.evaluate(() => document.documentElement.dataset.palette === "b");
-    if (paletaB) expect(flash.sombra).toContain(accent);
-    else expect(flash.color).toBe(accent);
+    expect(await letra.evaluate((n) => getComputedStyle(n).color)).toBe(accent);
     // Tras ~0.75 s + 300 ms vuelve al color base.
     await expect.poll(() => letra.evaluate((n) => n.classList.contains("is-flash")), { timeout: 2500 }).toBe(false);
-    await expect.poll(() => letra.evaluate((n) => getComputedStyle(n).boxShadow), { timeout: 1500 }).toBe("none");
+    await expect.poll(() => letra.evaluate((n) => getComputedStyle(n).color), { timeout: 1500 }).not.toBe(accent);
   });
 
   test("el HTML del servidor trae el texto sin opacity inline", async ({ request }) => {
